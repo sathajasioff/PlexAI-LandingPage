@@ -215,9 +215,9 @@ function Diagram({ t }) {
           <p className="sub reveal">{t.dia_sub}</p>
           <div className="dia-row">
             <div className="dia-box reveal"><div className="dia-k">{t.dia1[0]}</div><div className="h dia-v">{t.dia1[1]}</div></div>
-            <div className="dia-arrow" aria-hidden="true"><span /><span /><span /></div>
+            <div className="dia-arrow" aria-hidden="true"><span /><span /><span /><svg width="26" height="16" viewBox="0 0 26 16"><path d="M1 8h22M17 3l6 5-6 5" fill="none" stroke="#7FA6FF" strokeWidth="1.8" /></svg></div>
             <div className="dia-box blue reveal" style={{ transitionDelay: '150ms' }}><div className="dia-k">{t.dia2[0]}</div><div className="h dia-v">{t.dia2[1]}</div></div>
-            <div className="dia-arrow" aria-hidden="true"><span /><span /><span /></div>
+            <div className="dia-arrow" aria-hidden="true"><span /><span /><span /><svg width="26" height="16" viewBox="0 0 26 16"><path d="M1 8h22M17 3l6 5-6 5" fill="none" stroke="#7FA6FF" strokeWidth="1.8" /></svg></div>
             <div className="dia-box mint reveal" style={{ transitionDelay: '300ms' }}><div className="dia-k">{t.dia3[0]}</div><div className="h dia-v">{t.dia3[1]}</div></div>
           </div>
           <p className="note">{t.dia_note}</p>

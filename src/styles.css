@@ -182,7 +182,7 @@ a:hover { color: #C9D9FF; }
 .dia-box.mint .dia-v { color: var(--mint); }
 .dia-k { font-size: 12px; color: var(--dim); }
 .dia-v { font-size: 22px; font-weight: 600; margin-top: 6px; }
-.dia-arrow { display: flex; gap: 8px; }
+.dia-arrow { display: flex; align-items: center; gap: 8px; }
 .note { font-size: 13px; color: var(--dim); margin: 28px 0 0; }
 
 /* ---------- Features ---------- */
@@ -283,4 +283,39 @@ a:hover { color: #C9D9FF; }
   .dia-box { width: 100%; max-width: 320px; }
   .dia-arrow { flex-direction: column; gap: 6px; }
   .cmp-ai .row { transform: translateY(12px); }
+}
+
+@media (max-width: 820px) {
+  /* diagram: one card per row, animated dots + arrow between them */
+  .dia-row { flex-direction: column; align-items: center; flex-wrap: nowrap; gap: 12px; margin-top: 32px; }
+  .dia-box { width: 100%; max-width: 300px; min-width: 0; padding: 18px 20px; }
+  .dia-arrow { flex-direction: column; gap: 7px; }
+  .dia-arrow span { width: 8px; height: 8px; }
+  .dia-arrow svg { transform: rotate(90deg); }
+  /* how-it-works: tidy 2 × 2 step buttons */
+  .step-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 420px; margin-left: auto; margin-right: auto; }
+  .step-tabs button { width: 100%; padding: 11px 10px; }
+  .step-head h3 { font-size: 22px; }
+  .step-head p { font-size: 15px; }
+  /* devices: realistic proportions at phone size */
+  .devices { padding-bottom: 28px; }
+  .laptop { width: 88%; }
+  .laptop-screen { border-radius: 10px 10px 4px 4px; padding: 6px 6px 9px; }
+  .cam { width: 4px; height: 4px; margin-bottom: 5px; }
+  .screen { border-radius: 3px; }
+  .laptop-base { height: 9px; border-radius: 0 0 9px 9px; }
+  .laptop-base .notch { height: 3px; }
+  .phone { width: 26%; min-width: 0; right: 0; }
+  .phone-body { border-radius: 18px; padding: 4px; border-width: 1.5px; }
+  .phone-screen { border-radius: 14px; padding-top: 14px; }
+  .island { top: 4px; height: 8px; width: 36%; }
+  .caption.center { font-size: 11px; }
+}
+@media (max-width: 820px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat { padding: 22px 10px; border-left: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+  .stat:nth-child(odd) { border-right: 1px solid rgba(255, 255, 255, 0.06); }
+  .stat:nth-last-child(-n+2) { border-bottom: 0; }
+  .stat-n { font-size: 30px; }
+  .devices-sec { padding-bottom: 40px; }
 }
