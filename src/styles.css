@@ -269,3 +269,18 @@ a:hover { color: #C9D9FF; }
   .laptop { width: 92%; }
   .lang button { padding: 6px 7px; }
 }
+
+/* ---------- Mobile: vertical animated connectors (FWD style) ---------- */
+@media (max-width: 820px) {
+  .cmp { flex-direction: column; gap: 14px; }
+  .cmp-card { flex: none; }
+  .cmp-arrow { flex-direction: column; gap: 8px; padding: 4px 0; }
+  .cmp-arrow span { width: 9px; height: 9px; }
+  .cmp-arrow svg { transform: rotate(90deg); margin-top: 2px; }
+  .tabs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fake-tab { font-size: 12px; padding: 10px 11px; }
+  .dia-row { flex-direction: column; gap: 10px; }
+  .dia-box { width: 100%; max-width: 320px; }
+  .dia-arrow { flex-direction: column; gap: 6px; }
+  .cmp-ai .row { transform: translateY(12px); }
+}

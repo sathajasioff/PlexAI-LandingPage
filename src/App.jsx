@@ -105,7 +105,7 @@ function Compare({ t }) {
               {t.man_foot}
             </div>
           </div>
-          <div className="cmp-arrow hide-sm" aria-hidden="true">
+          <div className="cmp-arrow" aria-hidden="true">
             <span /><span /><span />
             <svg width="26" height="16" viewBox="0 0 26 16"><path d="M1 8h22M17 3l6 5-6 5" fill="none" stroke="#7FA6FF" strokeWidth="1.8" /></svg>
           </div>
