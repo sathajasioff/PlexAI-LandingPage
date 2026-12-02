@@ -214,6 +214,8 @@ a:hover { color: #C9D9FF; }
 .lead-copy { flex: 1 1 320px; }
 .lead-copy .list { margin-top: 28px; }
 .lead-form-wrap { flex: 1.2 1 420px; }
+.ghl-form { min-height: 620px; border-radius: 14px; overflow: hidden; background: #fff; }
+.ghl-form iframe { min-height: 620px; display: block; }
 .form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 .form label { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 500; color: #C3C9D6; }
 .form .full { grid-column: 1 / -1; }

@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import CONTENT from './content.json';
 import { useSmoothScroll, useReveal, useScrollTilt, SplitText, CountUp } from './anim.jsx';
 
-const LEAD_WEBHOOK = import.meta.env.VITE_LEAD_WEBHOOK_URL || '';
 const img = (lang, name) => `/images/${lang}/${name}.png`;
 
 function initialLang() {
@@ -277,27 +276,17 @@ function Reviews({ t }) {
   );
 }
 
-function LeadForm({ t, lang }) {
-  const [state, setState] = useState('idle');
-  const submit = async (e) => {
-    e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
-    setState('sending');
-    try {
-      if (LEAD_WEBHOOK) {
-        await fetch(LEAD_WEBHOOK, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...data, language: lang, source: 'plexai-landing', submittedAt: new Date().toISOString() }),
-        });
-      } else {
-        console.warn('VITE_LEAD_WEBHOOK_URL is not set — lead was not sent anywhere.', data);
-      }
-      setState('sent');
-    } catch (err) {
-      setState('error');
-    }
-  };
+const GHL_FORM_ID = 'sMFqc4kJ7J3sgqO4H1MO';
+const GHL_SCRIPT = 'https://links.leadgenprime.com/js/form_embed.js';
+
+function LeadForm({ t }) {
+  useEffect(() => {
+    if (document.querySelector(`script[src="${GHL_SCRIPT}"]`)) return;
+    const s = document.createElement('script');
+    s.src = GHL_SCRIPT;
+    s.async = true;
+    document.body.appendChild(s);
+  }, []);
   return (
     <section id="contact" className="section-tight">
       <div className="wrap">
@@ -308,31 +297,26 @@ function LeadForm({ t, lang }) {
             <p className="sub left">{t.lead_sub}</p>
             <ul className="list bright big">{t.lead_pts.map((p) => <li key={p}><Check c="#5FE3C8" />{p}</li>)}</ul>
           </div>
-          <div className="lead-form-wrap">
-            {state === 'sent' ? (
-              <div className="thanks" role="status">
-                <svg width="48" height="48" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="#5FE3C8" strokeWidth="2" /><path className="draw" d="M13 22.5l6 6 12-13" fill="none" stroke="#5FE3C8" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                <h3 className="h h3">{t.thanks_h}</h3>
-                <p>{t.thanks_p}</p>
-              </div>
-            ) : (
-              <form className="form" onSubmit={submit}>
-                <label>{t.f_name}<input name="name" required autoComplete="name" /></label>
-                <label>{t.f_email}<input name="email" type="email" required autoComplete="email" /></label>
-                <label>{t.f_phone}<input name="phone" type="tel" autoComplete="tel" /></label>
-                <label>{t.f_type}
-                  <select name="type" defaultValue="">
-                    {t.f_types.map((o, i) => <option key={o} value={i === 0 ? '' : o} disabled={i === 0}>{o}</option>)}
-                  </select>
-                </label>
-                <label className="full">{t.f_cities}<input name="cities" placeholder={t.f_cities_ph} /></label>
-                <label className="full">{t.f_msg}<textarea name="message" rows="3" placeholder={t.f_msg_ph} /></label>
-                <div className="full form-foot">
-                  <button className="btn btn-light btn-lg" type="submit" disabled={state === 'sending'}>{t.f_submit} <Arrow /></button>
-                  <span className="micro">{state === 'error' ? (lang === 'en' ? 'Something went wrong — please try again.' : 'Une erreur est survenue — veuillez réessayer.') : t.f_privacy}</span>
-                </div>
-              </form>
-            )}
+          <div className="lead-form-wrap ghl-form" data-lenis-prevent>
+            <iframe
+              src={`https://links.leadgenprime.com/widget/form/${GHL_FORM_ID}`}
+              style={{ width: '100%', height: '100%', border: 'none', borderRadius: '8px' }}
+              id={`inline-${GHL_FORM_ID}`}
+              data-layout="{'id':'INLINE'}"
+              data-trigger-type="alwaysShow"
+              data-trigger-value=""
+              data-activation-type="alwaysActivated"
+              data-activation-value=""
+              data-deactivation-type="neverDeactivate"
+              data-deactivation-value=""
+              data-form-name="PlexAI Lead Form"
+              data-height="undefined"
+              data-layout-iframe-id={`inline-${GHL_FORM_ID}`}
+              data-form-id={GHL_FORM_ID}
+              data-cookie-consent="true"
+              data-cookie-consent-provider="auto"
+              title="PlexAI Lead Form"
+            />
           </div>
         </div>
       </div>
@@ -423,7 +407,7 @@ export default function App() {
         <Diagram t={t} />
         <Features t={t} lang={lang} />
         <Reviews t={t} />
-        <LeadForm t={t} lang={lang} />
+        <LeadForm t={t} />
         <Faq t={t} />
         <Final t={t} />
       </main>
