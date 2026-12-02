@@ -1,0 +1,624 @@
+{
+ "en": {
+  "lang": "en",
+  "title": "PlexAi — Find undervalued Quebec plexes",
+  "nav1": "Product",
+  "nav2": "Manual vs PlexAi",
+  "nav3": "How it works",
+  "nav4": "FAQ",
+  "cta_nav": "Get access",
+  "login": "Log in",
+  "badge": "Real estate intelligence for Quebec investors",
+  "h1a": "Find undervalued Quebec plexes",
+  "h1b": "before anyone else.",
+  "sub": "PlexAi scores every listing on the Quebec market, runs the numbers on your own financing, reads the zoning, and alerts you the moment a real deal appears.",
+  "cta1": "Book a demo",
+  "cta2": "See how it works",
+  "micro": "Bilingual FR / EN · Built on official government data · All of Quebec",
+  "shotlabel": "Real PlexAi screens · deep analysis on desktop and mobile",
+  "cmp_eyebrow": "Same listing · two ways",
+  "cmp_h_a": "Manual search.",
+  "cmp_h_b": "Or PlexAi.",
+  "man_title": "Manual search",
+  "man_sub": "The way most investors still do it",
+  "man_tabs": [
+   "Centris.ca — 14 tabs",
+   "deal-math-v7.xlsx",
+   "Zoning bylaw.pdf",
+   "Assessment roll",
+   "Mortgage calculator"
+  ],
+  "man_items": [
+   "Refresh listing sites and hope you’re first",
+   "Pull comparables by hand",
+   "Rebuild the spreadsheet for every property",
+   "Dig through city PDFs to guess the zoning"
+  ],
+  "man_foot": "Hours per property · often too late",
+  "ai_title": "With PlexAi",
+  "ai_sub": "The same listing, analyzed for you",
+  "ai_rows": [
+   [
+    "AI score",
+    "95 · Strong buy"
+   ],
+   [
+    "Below market",
+    "−27.3%"
+   ],
+   [
+    "Cap rate",
+    "7.93%"
+   ],
+   [
+    "Cash flow",
+    "$433/mo"
+   ],
+   [
+    "Zoning & comps",
+    "Read automatically"
+   ]
+  ],
+  "ai_foot": "Minutes · and you’re alerted first",
+  "cmp_line_a": "Same listings. Same market.",
+  "cmp_line_b": "You just see the deal first.",
+  "stats_l": [
+   "New listings today",
+   "Quebec markets covered",
+   "AI score on every listing",
+   "Market watched"
+  ],
+  "how_h": "Curious how it works?",
+  "how_sub": "From search to alert — four steps, no spreadsheets.",
+  "step": "Step",
+  "steps": [
+   [
+    "Search",
+    "Describe the deal you want",
+    "Type it like you’d say it — “triplex in Rosemont under $900k, 5%+ cap, cash-flow positive” — or paste a listing or an address.",
+    "search"
+   ],
+   [
+    "Score",
+    "Every listing scored 0–100",
+    "Cap rate, discount vs market, cash flow, GRM, NOI and comparables blended into one AI verdict — with every card explaining how it’s calculated.",
+    "verdict"
+   ],
+   [
+    "Prove it",
+    "A full deep analysis in one click",
+    "Financing, revenue, expenses, valuation, projections, BRRRR and due diligence — run on your own down payment and rate, then exported to PDF.",
+    "deep"
+   ],
+   [
+    "Alert",
+    "Be first when a deal appears",
+    "Set your criteria once. New matches and price drops are tracked for you, so you can act while others are still searching.",
+    "alerts"
+   ]
+  ],
+  "dia_h_a": "Listed as a house.",
+  "dia_h_b": "Zoned for more.",
+  "dia_sub": "PlexAi reads the official zoning bylaw and assessment roll to reveal what most buyers never see.",
+  "dia1": [
+   "Listed as",
+   "Single-family"
+  ],
+  "dia2": [
+   "PlexAi reads",
+   "Zoning + roll"
+  ],
+  "dia3": [
+   "Estimated potential",
+   "More units"
+  ],
+  "dia_note": "Zoning decoded today for Montréal, Québec City, Laval and Longueuil — expanding city by city.",
+  "feat_h": "The technology behind PlexAi",
+  "edge": "Our edge",
+  "real": "Real PlexAi screen",
+  "feats": [
+   [
+    "Financing that recalculates as you type",
+    "Adjust offer price, down payment and rate — mortgage, transfer tax and cash to close update live. Compare the AI verdict to your own buy box.",
+    [
+     "Listing data vs broker assumptions, clearly marked",
+     "Quebec transfer (welcome) tax computed",
+     "Annual operating statement built for you"
+    ],
+    "fin",
+    false
+   ],
+   [
+    "Price history & price drops",
+    "See every reduction since the property was listed. Motivated sellers stand out — often your best negotiation opening.",
+    [
+     "Full event timeline",
+     "Total drop from the first list price",
+     "Drops feed straight into your alerts"
+    ],
+    "price",
+    false
+   ],
+   [
+    "Zoning & development potential",
+    "Satellite view, Street View, the zone rules and an all-in deal estimate — renovation included — on a single screen.",
+    [
+     "Bylaw decoded city by city",
+     "Renovation and after-reno value estimate",
+     "Honest: no number we can’t stand behind"
+    ],
+    "zoning",
+    true
+   ],
+   [
+    "Built live, never cached",
+    "Every analysis is computed for your financing at the moment you open it — comparables, market rent, welcome tax, DSCR, rent upside and risk.",
+    [
+     "Comparable listings located",
+     "Cash-on-cash · DSCR · break-even",
+     "Risk & final verdict"
+    ],
+    "live",
+    false
+   ]
+  ],
+  "rev_h": "Investors who move first",
+  "rev_sub": "Plex investors from Montréal, Laval and Quebec City.",
+  "verified": "Verified investor",
+  "reviews": [
+   [
+    "PlexAi paid for itself on the first deal. I found a Laval triplex 12% below market the morning it was listed — and the zoning read showed I could add two units.",
+    "Plex investor · Montréal"
+   ],
+   [
+    "The zoning read alone is worth it. Knowing a lot can hold four units before I even call the broker changes how I make offers.",
+    "Real estate investor · Laval"
+   ],
+   [
+    "I used to spend my evenings refreshing listings. Now the good deals land in my inbox, already analyzed.",
+    "Buy-and-hold investor"
+   ],
+   [
+    "The bilingual verdicts catch Quebec tax and neighbourhood nuances that English-only tools miss completely.",
+    "Portfolio manager · Quebec City"
+   ]
+  ],
+  "lead_eyebrow": "Get access",
+  "lead_h": "Tell us what you’re looking for",
+  "lead_sub": "Leave your details and our team will reach out with a walkthrough and the access that fits how you invest.",
+  "lead_pts": [
+   "A personal demo on the markets you watch",
+   "Access matched to how you invest",
+   "No commitment"
+  ],
+  "f_name": "Full name",
+  "f_email": "Email",
+  "f_phone": "Phone",
+  "f_type": "I am",
+  "f_types": [
+   "Choose one",
+   "Investor",
+   "Real estate broker",
+   "Mortgage broker",
+   "Portfolio manager",
+   "Other"
+  ],
+  "f_cities": "Markets of interest",
+  "f_cities_ph": "e.g. Montréal, Laval, Sherbrooke",
+  "f_msg": "What are you looking for?",
+  "f_msg_ph": "e.g. Cash-flowing triplexes under $900k",
+  "f_submit": "Request access",
+  "f_privacy": "We only use your details to contact you about PlexAi.",
+  "thanks_h": "Thanks — we’ve got it.",
+  "thanks_p": "Our team will contact you shortly to set up your walkthrough.",
+  "faq_h": "Frequently asked questions",
+  "faq_sub_a": "Another question?",
+  "faq_sub_link": "Write to us",
+  "faq_sub_b": "— we reply fast.",
+  "faqs": [
+   [
+    "Who is PlexAi for?",
+    "Investors buying plexes and small multifamily buildings in Quebec, plus brokers and portfolio managers who analyze deals for clients."
+   ],
+   [
+    "How reliable is the data?",
+    "Lot size, unit count and zoning come from official government data, with the source linked on every property. Listing data and broker assumptions are clearly marked, and any development estimate is a guide — always confirm with the city."
+   ],
+   [
+    "What makes development potential different?",
+    "Most tools stop at the listing. PlexAi matches the property to its zone, reads the bylaw and the assessment roll, and estimates what could be built — an analysis that normally takes an urban planner."
+   ],
+   [
+    "Which cities are covered?",
+    "Scoring, financials and alerts cover the whole Quebec market. Zoning is decoded for Montréal, Québec City, Laval and Longueuil, with more cities being added."
+   ],
+   [
+    "Can I use my own financing?",
+    "Yes. Every analysis runs on your own down payment, rate and assumptions, and every figure recalculates as you type."
+   ],
+   [
+    "How do I get access?",
+    "Fill in the form above. Our team will contact you, walk you through PlexAi on the markets you care about, and set up the access that fits you."
+   ]
+  ],
+  "fin_h_a": "Your next deal is already listed.",
+  "fin_h_b": "Will you see it first?",
+  "fin_cta2": "Talk to the team",
+  "foot_desc": "Quebec real estate investment intelligence — AI-scored deals, financing analysis, zoning and instant alerts.",
+  "foot_cols": [
+   [
+    "Product",
+    [
+     [
+      "#produit",
+      "Product"
+     ],
+     [
+      "#comparer",
+      "Manual vs PlexAi"
+     ],
+     [
+      "#faq",
+      "FAQ"
+     ]
+    ]
+   ],
+   [
+    "Account",
+    [
+     [
+      "https://www.plexai.ca/login",
+      "Log in"
+     ],
+     [
+      "#contact",
+      "Get access"
+     ]
+    ]
+   ],
+   [
+    "Legal",
+    [
+     [
+      "#",
+      "Privacy"
+     ],
+     [
+      "#",
+      "Terms"
+     ]
+    ]
+   ]
+  ],
+  "legal_b": "Indicative analysis only — confirm with a licensed professional before investing.",
+  "legal": "Development estimates are a guide and must be confirmed with the city.",
+  "rights": "© 2026 PlexAi. All rights reserved.",
+  "ticker": [
+   "Cap rate",
+   "Cash-on-cash",
+   "DSCR",
+   "Welcome tax computed",
+   "Comparable sales",
+   "Price-drop tracking",
+   "Zoning bylaw decoded",
+   "BRRRR modelling",
+   "10-year projections",
+   "Bilingual AI verdict",
+   "Satellite & Street View",
+   "Renovation estimate",
+   "Export to PDF",
+   "Smart search"
+  ]
+ },
+ "fr": {
+  "lang": "fr",
+  "title": "PlexAi — Trouvez les plex sous-évalués",
+  "nav1": "Produit",
+  "nav2": "Manuel vs PlexAi",
+  "nav3": "Comment ça marche",
+  "nav4": "FAQ",
+  "cta_nav": "Obtenir l’accès",
+  "login": "Se connecter",
+  "badge": "Intelligence immobilière pour les investisseurs du Québec",
+  "h1a": "Trouvez les plex québécois sous-évalués",
+  "h1b": "avant tout le monde.",
+  "sub": "PlexAi note chaque inscription du marché québécois, calcule les chiffres selon votre propre financement, lit le zonage et vous alerte dès qu’une vraie occasion apparaît.",
+  "cta1": "Réserver une démo",
+  "cta2": "Voir comment ça marche",
+  "micro": "Bilingue FR / EN · Fondé sur des données gouvernementales officielles · Tout le Québec",
+  "shotlabel": "Vrais écrans PlexAi · analyse approfondie sur ordinateur et mobile",
+  "cmp_eyebrow": "Même inscription · deux façons",
+  "cmp_h_a": "Recherche manuelle.",
+  "cmp_h_b": "Ou PlexAi.",
+  "man_title": "Recherche manuelle",
+  "man_sub": "Comme la plupart des investisseurs le font encore",
+  "man_tabs": [
+   "Centris.ca — 14 onglets",
+   "calculs-v7.xlsx",
+   "Règlement de zonage.pdf",
+   "Rôle d’évaluation",
+   "Calculatrice hypothécaire"
+  ],
+  "man_items": [
+   "Rafraîchir les sites d’inscriptions en espérant être premier",
+   "Chercher les comparables à la main",
+   "Refaire le chiffrier pour chaque propriété",
+   "Fouiller les PDF de la ville pour deviner le zonage"
+  ],
+  "man_foot": "Des heures par propriété · souvent trop tard",
+  "ai_title": "Avec PlexAi",
+  "ai_sub": "La même inscription, analysée pour vous",
+  "ai_rows": [
+   [
+    "Score IA",
+    "95 · Achat fort"
+   ],
+   [
+    "Sous le marché",
+    "−27,3 %"
+   ],
+   [
+    "Taux de capitalisation",
+    "7,93 %"
+   ],
+   [
+    "Flux de trésorerie",
+    "433 $/mois"
+   ],
+   [
+    "Zonage et comparables",
+    "Lus automatiquement"
+   ]
+  ],
+  "ai_foot": "Quelques minutes · et vous êtes alerté en premier",
+  "cmp_line_a": "Mêmes inscriptions. Même marché.",
+  "cmp_line_b": "Vous voyez simplement l’occasion en premier.",
+  "stats_l": [
+   "Nouvelles inscriptions aujourd’hui",
+   "Marchés québécois couverts",
+   "Score IA sur chaque inscription",
+   "Veille du marché"
+  ],
+  "how_h": "Curieux de voir comment ça marche ?",
+  "how_sub": "De la recherche à l’alerte — quatre étapes, sans chiffrier.",
+  "step": "Étape",
+  "steps": [
+   [
+    "Recherche",
+    "Décrivez l’occasion que vous voulez",
+    "Écrivez-le comme vous le diriez — « triplex dans Rosemont sous 900 k$, cap 5 %+, flux positif » — ou collez une inscription ou une adresse.",
+    "search"
+   ],
+   [
+    "Score",
+    "Chaque inscription notée de 0 à 100",
+    "Taux de capitalisation, écart vs marché, flux de trésorerie, MRB, RNE et comparables fondus en un verdict IA — chaque carte explique son calcul.",
+    "verdict"
+   ],
+   [
+    "Prouvez-le",
+    "Une analyse approfondie en un clic",
+    "Financement, revenus, dépenses, valeur, projections, BRRRR et vérification diligente — selon votre mise de fonds et votre taux, puis exportés en PDF.",
+    "deep"
+   ],
+   [
+    "Alerte",
+    "Soyez premier quand une occasion apparaît",
+    "Définissez vos critères une fois. Les nouvelles correspondances et les baisses de prix sont suivies pour vous, pour agir pendant que les autres cherchent encore.",
+    "alerts"
+   ]
+  ],
+  "dia_h_a": "Inscrite comme maison.",
+  "dia_h_b": "Zonée pour plus.",
+  "dia_sub": "PlexAi lit le règlement de zonage officiel et le rôle d’évaluation pour révéler ce que la plupart des acheteurs ne voient jamais.",
+  "dia1": [
+   "Inscrite comme",
+   "Unifamiliale"
+  ],
+  "dia2": [
+   "PlexAi lit",
+   "Zonage + rôle"
+  ],
+  "dia3": [
+   "Potentiel estimé",
+   "Plus de logements"
+  ],
+  "dia_note": "Zonage décodé aujourd’hui pour Montréal, Québec, Laval et Longueuil — d’autres villes s’ajoutent.",
+  "feat_h": "La technologie derrière PlexAi",
+  "edge": "Notre force",
+  "real": "Vrai écran PlexAi",
+  "feats": [
+   [
+    "Un financement qui se recalcule pendant que vous tapez",
+    "Ajustez le prix offert, la mise de fonds et le taux — hypothèque, droits de mutation et liquidités requises se mettent à jour. Comparez le verdict IA à vos propres critères.",
+    [
+     "Données de l’inscription vs hypothèses, bien identifiées",
+     "Taxe de bienvenue québécoise calculée",
+     "État des résultats annuel préparé pour vous"
+    ],
+    "fin",
+    false
+   ],
+   [
+    "Historique et baisses de prix",
+    "Voyez chaque réduction depuis l’inscription. Les vendeurs motivés ressortent — souvent votre meilleure ouverture de négociation.",
+    [
+     "Chronologie complète des événements",
+     "Baisse totale depuis le premier prix",
+     "Les baisses alimentent vos alertes"
+    ],
+    "price",
+    false
+   ],
+   [
+    "Zonage et potentiel de développement",
+    "Vue satellite, Street View, règles de zone et estimation de l’opération complète — rénovation incluse — sur un seul écran.",
+    [
+     "Règlement décodé ville par ville",
+     "Estimation des rénovations et de la valeur après travaux",
+     "Honnête : aucun chiffre qu’on ne peut défendre"
+    ],
+    "zoning",
+    true
+   ],
+   [
+    "Calculé en direct, jamais en cache",
+    "Chaque analyse est calculée pour votre financement au moment où vous l’ouvrez — comparables, loyer marchand, taxe de bienvenue, RCD, potentiel locatif et risque.",
+    [
+     "Inscriptions comparables trouvées",
+     "Rendement · RCD · seuil de rentabilité",
+     "Risque et verdict final"
+    ],
+    "live",
+    false
+   ]
+  ],
+  "rev_h": "Les investisseurs qui agissent en premier",
+  "rev_sub": "Des investisseurs en plex de Montréal, Laval et Québec.",
+  "verified": "Investisseur vérifié",
+  "reviews": [
+   [
+    "PlexAi s’est rentabilisé dès la première occasion. J’ai trouvé un triplex à Laval 12 % sous le marché le matin de son inscription — et la lecture du zonage montrait que je pouvais ajouter deux logements.",
+    "Investisseur en plex · Montréal"
+   ],
+   [
+    "La lecture du zonage à elle seule en vaut la peine. Savoir qu’un terrain peut accueillir quatre logements avant même d’appeler le courtier change ma façon d’offrir.",
+    "Investisseuse immobilière · Laval"
+   ],
+   [
+    "Je passais mes soirées à rafraîchir les inscriptions. Maintenant, les bonnes occasions arrivent dans ma boîte courriel, déjà analysées.",
+    "Investisseur achat-conservation"
+   ],
+   [
+    "Les verdicts bilingues saisissent les nuances fiscales et de quartier québécoises que les outils unilingues anglais manquent complètement.",
+    "Gestionnaire de portefeuille · Québec"
+   ]
+  ],
+  "lead_eyebrow": "Obtenir l’accès",
+  "lead_h": "Dites-nous ce que vous cherchez",
+  "lead_sub": "Laissez vos coordonnées et notre équipe vous contactera pour une démonstration et l’accès qui correspond à votre façon d’investir.",
+  "lead_pts": [
+   "Une démo personnalisée sur vos marchés",
+   "Un accès adapté à votre façon d’investir",
+   "Sans engagement"
+  ],
+  "f_name": "Nom complet",
+  "f_email": "Courriel",
+  "f_phone": "Téléphone",
+  "f_type": "Je suis",
+  "f_types": [
+   "Choisir",
+   "Investisseur",
+   "Courtier immobilier",
+   "Courtier hypothécaire",
+   "Gestionnaire de portefeuille",
+   "Autre"
+  ],
+  "f_cities": "Marchés d’intérêt",
+  "f_cities_ph": "ex. Montréal, Laval, Sherbrooke",
+  "f_msg": "Que cherchez-vous ?",
+  "f_msg_ph": "ex. Triplex à flux positif sous 900 k$",
+  "f_submit": "Demander l’accès",
+  "f_privacy": "Vos coordonnées servent uniquement à vous contacter au sujet de PlexAi.",
+  "thanks_h": "Merci — c’est bien reçu.",
+  "thanks_p": "Notre équipe vous contactera sous peu pour planifier votre démonstration.",
+  "faq_h": "Questions fréquentes",
+  "faq_sub_a": "Une autre question ?",
+  "faq_sub_link": "Écrivez-nous",
+  "faq_sub_b": "— on répond rapidement.",
+  "faqs": [
+   [
+    "À qui s’adresse PlexAi ?",
+    "Aux investisseurs qui achètent des plex et de petits multilogements au Québec, ainsi qu’aux courtiers et gestionnaires de portefeuille qui analysent des occasions pour leurs clients."
+   ],
+   [
+    "Quelle est la fiabilité des données ?",
+    "La superficie, le nombre de logements et le zonage proviennent des données gouvernementales officielles, avec la source liée à chaque propriété. Les données d’inscription et les hypothèses sont clairement identifiées, et toute estimation de développement est un guide — confirmez toujours avec la ville."
+   ],
+   [
+    "Qu’est-ce qui distingue le potentiel de développement ?",
+    "La plupart des outils s’arrêtent à l’inscription. PlexAi associe la propriété à sa zone, lit le règlement et le rôle d’évaluation, puis estime ce qui pourrait être bâti — une analyse qui exige normalement un urbaniste."
+   ],
+   [
+    "Quelles villes sont couvertes ?",
+    "Le score, les finances et les alertes couvrent tout le marché québécois. Le zonage est décodé pour Montréal, Québec, Laval et Longueuil, et d’autres villes s’ajoutent."
+   ],
+   [
+    "Puis-je utiliser mon propre financement ?",
+    "Oui. Chaque analyse utilise votre mise de fonds, votre taux et vos hypothèses, et chaque chiffre se recalcule pendant que vous tapez."
+   ],
+   [
+    "Comment obtenir l’accès ?",
+    "Remplissez le formulaire ci-dessus. Notre équipe vous contactera, vous présentera PlexAi sur les marchés qui vous intéressent et configurera l’accès qui vous convient."
+   ]
+  ],
+  "fin_h_a": "Votre prochaine occasion est déjà inscrite.",
+  "fin_h_b": "La verrez-vous en premier ?",
+  "fin_cta2": "Parler à l’équipe",
+  "foot_desc": "Intelligence en investissement immobilier au Québec — occasions notées par IA, analyse de financement, zonage et alertes instantanées.",
+  "foot_cols": [
+   [
+    "Produit",
+    [
+     [
+      "#produit",
+      "Produit"
+     ],
+     [
+      "#comparer",
+      "Manuel vs PlexAi"
+     ],
+     [
+      "#faq",
+      "FAQ"
+     ]
+    ]
+   ],
+   [
+    "Compte",
+    [
+     [
+      "https://www.plexai.ca/login",
+      "Se connecter"
+     ],
+     [
+      "#contact",
+      "Obtenir l’accès"
+     ]
+    ]
+   ],
+   [
+    "Légal",
+    [
+     [
+      "#",
+      "Confidentialité"
+     ],
+     [
+      "#",
+      "Conditions"
+     ]
+    ]
+   ]
+  ],
+  "legal_b": "Analyse indicative seulement — confirmez avec un professionnel agréé avant d’investir.",
+  "legal": "Les estimations de développement sont un guide et doivent être confirmées avec la ville.",
+  "rights": "© 2026 PlexAi. Tous droits réservés.",
+  "ticker": [
+   "Taux de capitalisation",
+   "Rendement sur mise de fonds",
+   "RCD",
+   "Taxe de bienvenue calculée",
+   "Ventes comparables",
+   "Suivi des baisses de prix",
+   "Règlement de zonage décodé",
+   "Modélisation BRRRR",
+   "Projections sur 10 ans",
+   "Verdict IA bilingue",
+   "Satellite et Street View",
+   "Estimation des rénovations",
+   "Export PDF",
+   "Recherche intelligente"
+  ]
+ }
+}
