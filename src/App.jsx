@@ -300,7 +300,8 @@ function LeadForm({ t }) {
           <div className="lead-form-wrap ghl-form" data-lenis-prevent>
             <iframe
               src={`https://links.leadgenprime.com/widget/form/${GHL_FORM_ID}`}
-              style={{ width: '100%', height: '100%', border: 'none', borderRadius: '8px' }}
+              style={{ width: '100%', height: '100%', border: 'none', borderRadius: '8px', background: 'transparent' }}
+              allowTransparency="true"
               id={`inline-${GHL_FORM_ID}`}
               data-layout="{'id':'INLINE'}"
               data-trigger-type="alwaysShow"
