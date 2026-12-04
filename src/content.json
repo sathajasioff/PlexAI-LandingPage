@@ -68,8 +68,8 @@
    "AI score on every listing",
    "Market watched"
   ],
-  "how_h": "Curious how it works?",
-  "how_sub": "From search to alert — four steps, no spreadsheets.",
+  "how_h": "From search to signed offer.",
+  "how_sub": "Four steps. No spreadsheets, no ten open tabs.",
   "step": "Step",
   "steps": [
    [
@@ -308,7 +308,26 @@
    "Renovation estimate",
    "Export to PDF",
    "Smart search"
-  ]
+  ],
+  "hero_card": {
+   "tag": "Price drop",
+   "addr": "1852–1854 Rue Wöhler",
+   "city": "Saguenay, QC · Duplex · 2 units",
+   "ask": "Asking",
+   "below": "Below market",
+   "cap": "Cap rate",
+   "cf": "Cash flow",
+   "verdict": "Strong buy",
+   "toast1": "Price drop detected",
+   "toast1v": "−$25,100",
+   "toast2": "Zoning decoded",
+   "toast2v": "Montréal · Québec · Laval · Longueuil",
+   "live": "Live analysis",
+   "askv": "$199,900",
+   "belowv": "−27.3%",
+   "capv": "7.93%",
+   "cfv": "$433/mo"
+  }
  },
  "fr": {
   "lang": "fr",
@@ -379,8 +398,8 @@
    "Score IA sur chaque inscription",
    "Veille du marché"
   ],
-  "how_h": "Curieux de voir comment ça marche ?",
-  "how_sub": "De la recherche à l’alerte — quatre étapes, sans chiffrier.",
+  "how_h": "De la recherche à l’offre.",
+  "how_sub": "Quatre étapes. Sans chiffrier, sans dix onglets ouverts.",
   "step": "Étape",
   "steps": [
    [
@@ -619,6 +638,25 @@
    "Estimation des rénovations",
    "Export PDF",
    "Recherche intelligente"
-  ]
+  ],
+  "hero_card": {
+   "tag": "Baisse de prix",
+   "addr": "1852–1854 Rue Wöhler",
+   "city": "Saguenay, QC · Duplex · 2 logements",
+   "ask": "Prix demandé",
+   "below": "Sous le marché",
+   "cap": "Taux de cap.",
+   "cf": "Flux de trésorerie",
+   "verdict": "Achat fort",
+   "toast1": "Baisse de prix détectée",
+   "toast1v": "−25 100 $",
+   "toast2": "Zonage décodé",
+   "toast2v": "Montréal · Québec · Laval · Longueuil",
+   "live": "Analyse en direct",
+   "askv": "199 900 $",
+   "belowv": "−27,3 %",
+   "capv": "7,93 %",
+   "cfv": "433 $/mois"
+  }
  }
 }

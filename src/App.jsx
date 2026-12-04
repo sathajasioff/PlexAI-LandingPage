@@ -17,14 +17,14 @@ function initialLang() {
 const Arrow = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
-const Check = ({ c = '#7FA6FF' }) => (
+const Check = ({ c = '#A496FF' }) => (
   <svg className="ico" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3 3 7-7" fill="none" stroke={c} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 const Cross = () => (
   <svg className="ico" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8" fill="none" stroke="#6B7389" strokeWidth="1.8" strokeLinecap="round" /></svg>
 );
 const Logo = () => (
-  <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="#12192B" stroke="#7FA6FF" strokeOpacity="0.5" /><path d="M8 19V11l6-4 6 4v8" fill="none" stroke="#7FA6FF" strokeWidth="2" strokeLinejoin="round" /><circle cx="14" cy="15" r="2" fill="#5FE3C8" /></svg>
+  <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="#17152E" stroke="#A496FF" strokeOpacity="0.5" /><path d="M8 19V11l6-4 6 4v8" fill="none" stroke="#A496FF" strokeWidth="2" strokeLinejoin="round" /><circle cx="14" cy="15" r="2" fill="#5FE3C8" /></svg>
 );
 
 function Nav({ t, lang, setLang }) {
@@ -50,10 +50,43 @@ function Nav({ t, lang, setLang }) {
             <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</button>
           </div>
           <a href="https://www.plexai.ca/login" className="nav-login hide-sm">{t.login}</a>
-          <a href="#contact" className="btn btn-light btn-sm">{t.cta_nav}</a>
+          <a href="#contact" className="btn btn-primary btn-sm">{t.cta_nav}</a>
         </div>
       </div>
     </header>
+  );
+}
+
+function DealCard({ c }) {
+  return (
+    <div className="deal" aria-hidden="true">
+      <div className="deal-toast t1"><span className="tdot mint" /><div><div className="tk">{c.toast1}</div><b>{c.toast1v}</b></div></div>
+      <div className="deal-card">
+        <div className="deal-top">
+          <span className="live"><span className="tdot mint" />{c.live}</span>
+          <span className="tag">{c.tag}</span>
+        </div>
+        <div className="deal-head">
+          <div>
+            <div className="h deal-addr">{c.addr}</div>
+            <div className="deal-city">{c.city}</div>
+          </div>
+          <div className="ring">
+            <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" className="ring-bg" /><circle cx="32" cy="32" r="27" className="ring-fg" /></svg>
+            <span className="h">95</span>
+          </div>
+        </div>
+        <div className="deal-verdict">{c.verdict}</div>
+        <div className="deal-grid">
+          <div><span>{c.ask}</span><b>{c.askv}</b></div>
+          <div><span>{c.below}</span><b className="m">{c.belowv}</b></div>
+          <div><span>{c.cap}</span><b className="m">{c.capv}</b></div>
+          <div><span>{c.cf}</span><b className="m">{c.cfv}</b></div>
+        </div>
+        <div className="deal-bars">{[0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => <i key={n} className={n > 6 ? "off" : ""} style={{ "--n": n }} />)}</div>
+      </div>
+      <div className="deal-toast t2"><span className="tdot violet" /><div><div className="tk">{c.toast2}</div><b>{c.toast2v}</b></div></div>
+    </div>
   );
 }
 
@@ -61,25 +94,27 @@ function Hero({ t }) {
   const ticker = [...t.ticker, ...t.ticker];
   return (
     <section id="top" className="hero">
+      <div className="grid-bg" aria-hidden="true" />
       <div className="hero-glow" aria-hidden="true" />
-      <div className="wrap center">
-        <div className="pill reveal"><span className="dot" />{t.badge}</div>
-        <SplitText as="h1" className="h h1" text={t.h1a} accent={t.h1b} breakAccent delay={120} />
-        <p className="lead reveal" style={{ transitionDelay: '350ms' }}>{t.sub}</p>
-        <div className="btn-row reveal" style={{ transitionDelay: '450ms' }}>
-          <a href="#contact" className="btn btn-light btn-lg">{t.cta1} <Arrow /></a>
-          <a href="#comment" className="btn btn-ghost btn-lg">
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" fill="currentColor" /></svg>{t.cta2}
-          </a>
+      <div className="wrap hero-row">
+        <div className="hero-copy">
+          <div className="pill reveal"><span className="dot" />{t.badge}</div>
+          <SplitText as="h1" className="h h1" text={t.h1a} accent={t.h1b} delay={120} />
+          <p className="lead reveal" style={{ transitionDelay: '350ms' }}>{t.sub}</p>
+          <div className="btn-row reveal" style={{ transitionDelay: '450ms' }}>
+            <a href="#contact" className="btn btn-primary btn-lg">{t.cta1} <Arrow /></a>
+            <a href="#comment" className="btn btn-ghost btn-lg">{t.cta2}</a>
+          </div>
+          <p className="micro reveal" style={{ transitionDelay: '550ms' }}>{t.micro}</p>
         </div>
-        <p className="micro reveal" style={{ transitionDelay: '550ms' }}>{t.micro}</p>
+        <div className="hero-vis reveal" style={{ transitionDelay: '300ms' }}>
+          <DealCard c={t.hero_card} />
+        </div>
       </div>
-      <div className="ticker reveal" style={{ transitionDelay: '650ms' }}>
-        <div className="ticker-track">
+      <div className="band reveal" style={{ transitionDelay: '650ms' }}>
+        <div className="band-track">
           {ticker.map((k, i) => (
-            <div className="chip" key={i} aria-hidden={i >= t.ticker.length}>
-              <span className="chip-dot" style={{ background: i % 2 ? '#5FE3C8' : '#7FA6FF' }} />{k}
-            </div>
+            <span className="band-item" key={i} aria-hidden={i >= t.ticker.length}>{k}<i>◆</i></span>
           ))}
         </div>
       </div>
@@ -107,7 +142,7 @@ function Compare({ t }) {
           </div>
           <div className="cmp-arrow" aria-hidden="true">
             <span /><span /><span />
-            <svg width="26" height="16" viewBox="0 0 26 16"><path d="M1 8h22M17 3l6 5-6 5" fill="none" stroke="#7FA6FF" strokeWidth="1.8" /></svg>
+            <svg width="26" height="16" viewBox="0 0 26 16"><path d="M1 8h22M17 3l6 5-6 5" fill="none" stroke="#A496FF" strokeWidth="1.8" /></svg>
           </div>
           <div className="cmp-card cmp-ai reveal" style={{ transitionDelay: '150ms' }}>
             <div className="cmp-ai-head">
@@ -122,7 +157,7 @@ function Compare({ t }) {
               ))}
             </div>
             <div className="cmp-foot accent-f">
-              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1.5L3.5 9H8l-1 5.5L12.5 7H8z" fill="#7FA6FF" /></svg>
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1.5L3.5 9H8l-1 5.5L12.5 7H8z" fill="#A496FF" /></svg>
               {t.ai_foot}
             </div>
           </div>
@@ -169,7 +204,7 @@ function Stats({ t }) {
       <div className="wrap">
         <div className="stats reveal">
           {nums.map((n, i) => (
-            <div className="stat" key={i}><div className="h stat-n"><CountUp value={n} /></div><div className="stat-l">{t.stats_l[i]}</div></div>
+            <div className="stat" key={i}><div className="stat-l">{t.stats_l[i]}</div><div className="h stat-n"><CountUp value={n} /></div></div>
           ))}
         </div>
       </div>
@@ -179,26 +214,38 @@ function Stats({ t }) {
 
 function How({ t, lang }) {
   const [step, setStep] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused) return;
+    const id = setTimeout(() => setStep((s) => (s + 1) % t.steps.length), 7000);
+    return () => clearTimeout(id);
+  }, [step, paused, t.steps.length]);
   const cur = t.steps[step];
   return (
     <section id="comment" className="section">
       <div className="wrap">
-        <SplitText className="h h2 center" text={t.how_h} />
-        <p className="sub center reveal">{t.how_sub}</p>
-        <div className="step-tabs reveal" role="tablist">
-          {t.steps.map((s, i) => (
-            <button key={s[0]} role="tab" aria-selected={i === step} className={i === step ? 'is-on' : ''} onClick={() => setStep(i)}>
-              {i + 1} · {s[0]}
-            </button>
-          ))}
+        <div className="how-head">
+          <SplitText className="h h2 left" text={t.how_h} />
+          <p className="sub left reveal">{t.how_sub}</p>
         </div>
-        <div className="step-panel reveal">
-          <div key={step} className="step-anim">
-            <div className="step-head">
-              <div><div className="step-n">{t.step} {step + 1}</div><h3 className="h h3">{cur[1]}</h3></div>
-              <p>{cur[2]}</p>
+        <div className="how" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+          <div className="how-steps reveal" role="tablist">
+            {t.steps.map((s, i) => (
+              <button key={s[0]} role="tab" aria-selected={i === step} className={`how-step ${i === step ? 'is-on' : ''}`} onClick={() => { setStep(i); setPaused(true); }}>
+                <span className="how-num h">0{i + 1}</span>
+                <span className="how-txt">
+                  <span className="how-tab">{s[0]}</span>
+                  <span className="how-title">{s[1]}</span>
+                  {i === step ? <span className="how-body">{s[2]}</span> : null}
+                </span>
+                {i === step ? <span className={`how-bar ${paused ? 'is-paused' : ''}`} key={`${step}-${paused}`} /> : null}
+              </button>
+            ))}
+          </div>
+          <div className="how-vis reveal">
+            <div key={`${lang}-${step}`} className="step-anim">
+              <div className="shot framed"><img src={img(lang, cur[3])} alt={cur[1]} /></div>
             </div>
-            <div className="shot"><img src={img(lang, cur[3])} alt={cur[1]} /></div>
           </div>
         </div>
       </div>
@@ -215,9 +262,9 @@ function Diagram({ t }) {
           <p className="sub reveal">{t.dia_sub}</p>
           <div className="dia-row">
             <div className="dia-box reveal"><div className="dia-k">{t.dia1[0]}</div><div className="h dia-v">{t.dia1[1]}</div></div>
-            <div className="dia-arrow" aria-hidden="true"><span /><span /><span /><svg width="26" height="16" viewBox="0 0 26 16"><path d="M1 8h22M17 3l6 5-6 5" fill="none" stroke="#7FA6FF" strokeWidth="1.8" /></svg></div>
+            <div className="dia-arrow" aria-hidden="true"><span /><span /><span /><svg width="26" height="16" viewBox="0 0 26 16"><path d="M1 8h22M17 3l6 5-6 5" fill="none" stroke="#A496FF" strokeWidth="1.8" /></svg></div>
             <div className="dia-box blue reveal" style={{ transitionDelay: '150ms' }}><div className="dia-k">{t.dia2[0]}</div><div className="h dia-v">{t.dia2[1]}</div></div>
-            <div className="dia-arrow" aria-hidden="true"><span /><span /><span /><svg width="26" height="16" viewBox="0 0 26 16"><path d="M1 8h22M17 3l6 5-6 5" fill="none" stroke="#7FA6FF" strokeWidth="1.8" /></svg></div>
+            <div className="dia-arrow" aria-hidden="true"><span /><span /><span /><svg width="26" height="16" viewBox="0 0 26 16"><path d="M1 8h22M17 3l6 5-6 5" fill="none" stroke="#A496FF" strokeWidth="1.8" /></svg></div>
             <div className="dia-box mint reveal" style={{ transitionDelay: '300ms' }}><div className="dia-k">{t.dia3[0]}</div><div className="h dia-v">{t.dia3[1]}</div></div>
           </div>
           <p className="note">{t.dia_note}</p>
@@ -356,7 +403,7 @@ function Final({ t }) {
         <div className="final reveal">
           <SplitText className="h h2" text={t.fin_h_a} accent={t.fin_h_b} />
           <div className="btn-row">
-            <a href="#contact" className="btn btn-light btn-lg">{t.cta1} <Arrow /></a>
+            <a href="#contact" className="btn btn-primary btn-lg">{t.cta1} <Arrow /></a>
             <a href="#contact" className="btn btn-ghost btn-lg">{t.fin_cta2}</a>
           </div>
         </div>
