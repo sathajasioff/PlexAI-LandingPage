@@ -151,6 +151,48 @@ function Hero({ t }) {
   );
 }
 
+/* --------------------------------------------- Key features band */
+const KF_ICONS = [
+  <svg key="a" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 5l2.2 6.3L21.5 13.5l-6.3 2.2L13 22l-2.2-6.3L4.5 13.5l6.3-2.2zM24 4l1 2.8 2.8 1-2.8 1L24 11.6l-1-2.8-2.8-1 2.8-1zM24 20l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1z" /></svg>,
+  <svg key="b" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27h24M7 27V13l7-5 7 5v14M21 27V17h5v10M11.5 27v-5h5v5M11 15h1.5M15.5 15H17" /></svg>,
+  <svg key="c" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="24" rx="3" /><path d="M11 9h10v4H11zM11.5 18h1M16 18h1M20.5 18h1M11.5 23h1M16 23h1M20.5 23h1" /></svg>,
+  <svg key="d" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5a7 7 0 0 0-7 7v5l-2.5 4h19L23 17v-5a7 7 0 0 0-7-7zM13 25a3 3 0 0 0 6 0M24.5 6.5a9 9 0 0 1 2.5 5M7.5 6.5a9 9 0 0 0-2.5 5" /></svg>,
+];
+
+function KeyFeatures({ t }) {
+  const k = t.kf;
+  return (
+    <section className="kf-sec">
+      <div className="wrap">
+        <div className="kf reveal">
+          <svg className="kf-mesh" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+            {Array.from({ length: 14 }).map((_, i) => (
+              <path key={i} d={`M${-100 + i * 18},${-40} C ${300 + i * 10},${200 - i * 6} ${700 - i * 8},${-60 + i * 9} ${1300 - i * 14},${150 + i * 4}`} />
+            ))}
+          </svg>
+          <div className="kf-head">
+            <div className="kf-kick">
+              <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M5.3 8.2l1.8 1.8 3.6-3.8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              {k.kick}
+            </div>
+            <SplitText className="h kf-h" text={k.h_a} accent={k.h_b} />
+            <p className="kf-sub">{k.sub}</p>
+          </div>
+          <div className="kf-grid">
+            {k.items.map(([title, body], i) => (
+              <div className="kf-item reveal" key={title} style={{ transitionDelay: `${150 + i * 90}ms` }}>
+                <span className="kf-ico">{KF_ICONS[i]}</span>
+                <h3 className="kf-t">{title}</h3>
+                <p className="kf-b">{body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* --------------------------------------------- Manual vs PlexAi: side by side */
 function Compare({ t }) {
   return (
@@ -539,6 +581,7 @@ export default function App() {
       <Nav t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} />
       <main>
         <Hero t={t} />
+        <KeyFeatures t={t} />
         <Compare t={t} />
         <DealChecker t={t} lang={lang} />
         <Steps t={t} lang={lang} />

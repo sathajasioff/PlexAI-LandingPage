@@ -571,6 +571,30 @@
    "example": "Example: duplex in Saguenay",
    "reset": "Reset",
    "cash": "Cash to close"
+  },
+  "kf": {
+   "kick": "Key features",
+   "h_a": "What you get",
+   "h_b": "with PlexAi",
+   "sub": "Everything you need to find, judge and win a plex deal — powered by AI.",
+   "items": [
+    [
+     "AI deal score",
+     "Every listing scored 0–100 so the best deals rise to the top"
+    ],
+    [
+     "Zoning decoded",
+     "See how many units a lot could hold, from official bylaws"
+    ],
+    [
+     "Your own financing",
+     "Cash flow and returns run on your down payment and rate"
+    ],
+    [
+     "Instant alerts",
+     "Get notified the moment a match or price drop appears"
+    ]
+   ]
   }
  },
  "fr": {
@@ -1145,6 +1169,30 @@
    "example": "Exemple : duplex à Saguenay",
    "reset": "Réinitialiser",
    "cash": "Comptant requis"
+  },
+  "kf": {
+   "kick": "Fonctionnalités clés",
+   "h_a": "Ce que vous obtenez",
+   "h_b": "avec PlexAi",
+   "sub": "Tout ce qu’il faut pour trouver, juger et remporter un plex — propulsé par l’IA.",
+   "items": [
+    [
+     "Score IA",
+     "Chaque inscription notée de 0 à 100 pour faire ressortir les meilleures"
+    ],
+    [
+     "Zonage décodé",
+     "Voyez combien de logements un terrain pourrait accueillir"
+    ],
+    [
+     "Votre financement",
+     "Flux et rendements calculés selon votre mise de fonds et votre taux"
+    ],
+    [
+     "Alertes instantanées",
+     "Soyez averti dès qu’une occasion ou une baisse de prix apparaît"
+    ]
+   ]
   }
  }
 }
