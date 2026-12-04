@@ -149,22 +149,8 @@ function Hero({ t }) {
   );
 }
 
-/* --------------------------------------------- Manual vs PlexAi: toggle */
-function Toggle({ t }) {
-  const [ai, setAi] = useState(true);
-  const ref = useRef(null);
-  useEffect(() => {
-    // starts on "manual", then flips to PlexAi the first time it scrolls into view
-    const el = ref.current;
-    if (!el || prefersReducedMotion() || !('IntersectionObserver' in window)) return;
-    setAi(false);
-    let timer;
-    const io = new IntersectionObserver(([en]) => {
-      if (en.isIntersecting) { timer = setTimeout(() => setAi(true), 1400); io.disconnect(); }
-    }, { threshold: 0.45 });
-    io.observe(el);
-    return () => { io.disconnect(); clearTimeout(timer); };
-  }, []);
+/* --------------------------------------------- Manual vs PlexAi: side by side */
+function Compare({ t }) {
   return (
     <section id="comparer" className="sec">
       <div className="wrap">
@@ -172,35 +158,37 @@ function Toggle({ t }) {
           <div className="kick reveal">{t.cmp_eyebrow}</div>
           <SplitText className="h h2" text={t.cmp_h_a} accent={t.cmp_h_b} />
         </div>
-        <div className="reveal">
-        <div className={`flip ${ai ? 'is-ai' : 'is-manual'}`} ref={ref}>
-          <div className="switch" role="group" aria-label={t.toggle_hint}>
-            <span className="switch-knob" aria-hidden="true" />
-            <button type="button" aria-pressed={!ai} onClick={() => setAi(false)}>{t.man_title}</button>
-            <button type="button" aria-pressed={ai} onClick={() => setAi(true)}>{t.ai_title}</button>
-          </div>
-          <div className="flip-body">
-            <div className="flip-side manual" aria-hidden={ai}>
-              <div className="flip-k">{t.man_sub}</div>
-              <div className="mess">
-                {t.man_tabs.map((x, k) => <span className="mess-tab" key={x} style={{ '--r': `${(k % 2 ? 1 : -1) * (1.5 + k * 0.6)}deg` }}>{x}</span>)}
-              </div>
-              <ul className="list">{t.man_items.map((x) => <li key={x}><Cross />{x}</li>)}</ul>
-              <div className="flip-foot">{t.man_foot}</div>
+        <div className="vs">
+          <div className="vs-card vs-manual reveal">
+            <div className="vs-k">{t.man_sub}</div>
+            <h3 className="h vs-title">{t.man_title}</h3>
+            <div className="mess">
+              {t.man_tabs.map((x, k) => <span className="mess-tab" key={x} style={{ '--r': `${(k % 2 ? 1 : -1) * (1 + k * 0.5)}deg` }}>{x}</span>)}
             </div>
-            <div className="flip-side ai" aria-hidden={!ai}>
-              <div className="flip-k">{t.ai_sub}</div>
-              <div className="ai-grid">
-                {t.ai_rows.map(([k, v], n) => (
-                  <div className={`ai-cell ${n === 0 ? 'wide' : ''}`} key={k} style={{ transitionDelay: `${150 + n * 80}ms` }}>
-                    <span>{k}</span><b className={n < 4 ? 'mint' : ''}>{v}</b>
-                  </div>
-                ))}
-              </div>
-              <div className="flip-foot ai-foot">{t.ai_foot}</div>
+            <ul className="list">{t.man_items.map((x) => <li key={x}><Cross />{x}</li>)}</ul>
+            <div className="vs-foot">
+              <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M8 4.5V8l2.5 1.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
+              {t.man_foot}
             </div>
           </div>
-        </div>
+          <div className="vs-link" aria-hidden="true"><span /><span /><span /><svg width="22" height="14" viewBox="0 0 22 14"><path d="M1 7h18M14 2l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg></div>
+          <div className="vs-card vs-ai reveal" style={{ transitionDelay: '150ms' }}>
+            <div className="vs-ai-head">
+              <div><div className="vs-k accent">{t.ai_sub}</div><h3 className="h vs-title">{t.ai_title}</h3></div>
+              <div className="vs-ring"><span className="h">95</span></div>
+            </div>
+            <div className="vs-rows">
+              {t.ai_rows.map(([k, v], n) => (
+                <div className="vs-row" key={k} style={{ transitionDelay: `${300 + n * 90}ms` }}>
+                  <span>{k}</span><b className={n < 4 ? 'mint' : ''}>{v}</b>
+                </div>
+              ))}
+            </div>
+            <div className="vs-foot accent">
+              <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1.5L3.5 9H8l-1 5.5L12.5 7H8z" fill="currentColor" /></svg>
+              {t.ai_foot}
+            </div>
+          </div>
         </div>
         <p className="flip-line reveal">{t.cmp_line_a} <span className="grad">{t.cmp_line_b}</span></p>
       </div>
@@ -208,50 +196,70 @@ function Toggle({ t }) {
   );
 }
 
-/* ---------------------------------------------- Sticky scroll story */
-function Story({ t, lang }) {
-  const [active, setActive] = useState(0);
-  const refs = useRef([]);
-  useEffect(() => {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) setActive(Number(en.target.dataset.i)); });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    refs.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
-  }, [lang]);
+/* ---------------------------------------------- How it works: 4 step cards */
+function StepViz({ i, hv }) {
+  if (i === 0) return (
+    <div className="sv sv-search">
+      <div className="sv-input"><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M12.5 12.5L16 16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg><span>{hv.q}</span><i className="caret" /></div>
+      <div className="sv-go">{hv.go} <Arrow /></div>
+    </div>
+  );
+  if (i === 1) return (
+    <div className="sv sv-score">
+      <div className="sv-ring">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" className="rb" /><circle cx="32" cy="32" r="27" className="rf" /></svg>
+        <b className="h">95</b>
+      </div>
+      <div className="sv-verdict">{hv.verdict}</div>
+      <div className="sv-metrics">{hv.score.map(([k, v]) => <div key={k}><span>{k}</span><b className="mint">{v}</b></div>)}</div>
+    </div>
+  );
+  if (i === 2) return (
+    <div className="sv sv-deep">
+      {hv.deep.map(([k, v], n) => <div className="sv-line" key={k}><span>{k}</span><b className={n < 2 ? 'mint' : ''}>{v}</b></div>)}
+      <div className="sv-pdf"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5L8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>{hv.pdf}</div>
+    </div>
+  );
   return (
-    <section id="comment" className="sec story-sec">
+    <div className="sv sv-alert">
+      <div className="sv-alert-head"><span className="sv-bell"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a4 4 0 0 0-4 4v2.5L2.5 11h11L12 8.5V6a4 4 0 0 0-4-4zM6.5 13a1.5 1.5 0 0 0 3 0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg></span><div><b>{hv.alert_t}</b><span>{hv.alert_m}</span></div><i className="sv-toggle" /></div>
+      {hv.alerts.map(([a, c, p, tag], n) => (
+        <div className="sv-alert-row" key={a} style={{ animationDelay: `${n * 0.25}s` }}>
+          <div><b>{a}</b><span>{c}</span></div>
+          <div className="r"><b>{p}</b><em className={n === 0 ? 'drop' : ''}>{tag}</em></div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Steps({ t }) {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused || prefersReducedMotion()) return;
+    const id = setTimeout(() => setActive((a) => (a + 1) % 4), 3800);
+    return () => clearTimeout(id);
+  }, [active, paused]);
+  return (
+    <section id="comment" className="sec">
       <div className="wrap">
-        <div className="sec-head left">
+        <div className="sec-head">
           <div className="kick reveal">{t.story_k}</div>
           <SplitText className="h h2" text={t.how_h} />
           <p className="sub reveal">{t.how_sub}</p>
         </div>
-        <div className="story">
-          <div className="story-steps">
-            {t.steps.map((s, i) => (
-              <div className={`story-step ${i === active ? 'is-on' : ''}`} key={s[0]} data-i={i} ref={(el) => (refs.current[i] = el)}>
-                <div className="story-n">0{i + 1}<span>/{String(t.steps.length).padStart(2, '0')}</span></div>
-                <div className="story-tab">{s[0]}</div>
-                <h3 className="h story-title">{s[1]}</h3>
-                <p>{s[2]}</p>
-                <div className="story-shot-m"><img src={img(lang, s[3])} alt={s[1]} loading="lazy" /></div>
-              </div>
-            ))}
-          </div>
-          <div className="story-stage" aria-hidden="true">
-            <div className="stage-frame">
-              <div className="stage-dots"><i /><i /><i /><span>app.plexai.ca</span></div>
-              <div className="stage-screens">
-                {t.steps.map((s, i) => (
-                  <img key={s[0]} src={img(lang, s[3])} alt="" className={i === active ? 'is-on' : ''} />
-                ))}
-              </div>
-            </div>
-            <div className="stage-progress">
-              {t.steps.map((s, i) => <span key={s[0]} className={i <= active ? 'is-on' : ''} />)}
-            </div>
-          </div>
+        <div className="steps reveal" onMouseLeave={() => setPaused(false)}>
+          <div className="rail" aria-hidden="true"><i style={{ width: `${(active / 3) * 100}%` }} /></div>
+          {t.steps.map((s, i) => (
+            <article key={s[0]} className={`step ${i === active ? 'is-on' : ''} ${i < active ? 'is-done' : ''}`} onMouseEnter={() => { setActive(i); setPaused(true); }}>
+              <div className="step-node" aria-hidden="true"><span>{i + 1}</span></div>
+              <div className="step-tab">{s[0]}</div>
+              <h3 className="h step-title">{s[1]}</h3>
+              <p className="step-body">{s[2]}</p>
+              <StepViz i={i} hv={t.hv} />
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -422,6 +430,7 @@ function LeadForm({ t }) {
             <ul className="list bright">{t.lead_pts.map((p) => <li key={p}><Check />{p}</li>)}</ul>
           </div>
           <div className="lead-form" data-lenis-prevent>
+            <div className="lead-form-k"><span className="pulse" />{t.lang === 'en' ? 'Takes 30 seconds' : 'Prend 30 secondes'}</div>
             <iframe
               src={`https://links.leadgenprime.com/widget/form/${GHL_FORM_ID}`}
               style={{ width: '100%', height: '100%', border: 'none', borderRadius: '8px', background: 'transparent' }}
@@ -544,8 +553,8 @@ export default function App() {
       <Nav t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} />
       <main>
         <Hero t={t} />
-        <Toggle t={t} />
-        <Story t={t} lang={lang} />
+        <Compare t={t} />
+        <Steps t={t} />
         <Bento t={t} lang={lang} />
         <Quotes t={t} />
         <LeadForm t={t} />

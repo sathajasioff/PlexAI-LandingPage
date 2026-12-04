@@ -463,6 +463,60 @@
    "ph_total": "Total drop",
    "ph_totalv": "−$49,100",
    "stats_t": "The market, live"
+  },
+  "hv": {
+   "q": "Triplex in Rosemont under $900k, 5%+ cap",
+   "go": "Analyze",
+   "score": [
+    [
+     "Cap rate",
+     "7.93%"
+    ],
+    [
+     "Below market",
+     "−27.3%"
+    ],
+    [
+     "Cash flow",
+     "$433/mo"
+    ]
+   ],
+   "verdict": "Strong buy",
+   "deep": [
+    [
+     "Monthly cash flow",
+     "+$397"
+    ],
+    [
+     "Cash-on-cash",
+     "10.91%"
+    ],
+    [
+     "DSCR",
+     "1.44"
+    ],
+    [
+     "Deal score",
+     "8.4 / 10"
+    ]
+   ],
+   "pdf": "Export PDF",
+   "alert_t": "AI score ≥ 70",
+   "alert_m": "336 matches",
+   "alerts": [
+    [
+     "1852–1854 Rue Wöhler",
+     "Saguenay",
+     "$199,900",
+     "Price drop"
+    ],
+    [
+     "434–438B Rue Principale O.",
+     "Magog",
+     "$695,000",
+     "New"
+    ]
+   ]
   }
  },
  "fr": {
@@ -929,6 +983,60 @@
    "ph_total": "Baisse totale",
    "ph_totalv": "−49 100 $",
    "stats_t": "Le marché, en direct"
+  },
+  "hv": {
+   "q": "Triplex à Rosemont sous 900 k$, cap 5 %+",
+   "go": "Analyser",
+   "score": [
+    [
+     "Taux de cap.",
+     "7,93 %"
+    ],
+    [
+     "Sous le marché",
+     "−27,3 %"
+    ],
+    [
+     "Flux",
+     "433 $/mois"
+    ]
+   ],
+   "verdict": "Achat fort",
+   "deep": [
+    [
+     "Flux mensuel",
+     "+397 $"
+    ],
+    [
+     "Rendement comptant",
+     "10,91 %"
+    ],
+    [
+     "RCD",
+     "1,44"
+    ],
+    [
+     "Score",
+     "8,4 / 10"
+    ]
+   ],
+   "pdf": "Exporter PDF",
+   "alert_t": "Score IA ≥ 70",
+   "alert_m": "336 correspondances",
+   "alerts": [
+    [
+     "1852–1854 Rue Wöhler",
+     "Saguenay",
+     "199 900 $",
+     "Baisse de prix"
+    ],
+    [
+     "434–438B Rue Principale O.",
+     "Magog",
+     "695 000 $",
+     "Nouveau"
+    ]
+   ]
   }
  }
 }
