@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import CONTENT from './content.json';
+import DealChecker from './DealChecker.jsx';
 import { useSmoothScroll, useReveal, SplitText, CountUp, prefersReducedMotion } from './anim.jsx';
 
 const img = (lang, name) => `/images/${lang}/${name}.png`;
@@ -41,6 +42,7 @@ function Nav({ t, lang, setLang, theme, setTheme }) {
         <a href="#top" className="brand"><Logo /><span>PlexAi</span></a>
         <nav className="nav-links hide-md" aria-label="Main">
           <a href="#comparer">{t.nav2}</a>
+          <a href="#essai">{t.calc.nav}</a>
           <a href="#comment">{t.nav3}</a>
           <a href="#produit">{t.nav1}</a>
           <a href="#faq">{t.nav4}</a>
@@ -538,6 +540,7 @@ export default function App() {
       <main>
         <Hero t={t} />
         <Compare t={t} />
+        <DealChecker t={t} lang={lang} />
         <Steps t={t} lang={lang} />
         <Inside t={t} lang={lang} />
         <Quotes t={t} />

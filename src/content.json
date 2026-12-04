@@ -537,6 +537,39 @@
      "New"
     ]
    ]
+  },
+  "calc": {
+   "nav": "Try it",
+   "kick": "Try it now",
+   "h_a": "Run the numbers",
+   "h_b": "on any plex.",
+   "sub": "Drag the sliders. This is a quick estimate — PlexAi’s full analysis adds comparables, zoning, welcome tax and risk.",
+   "price": "Purchase price",
+   "rent": "Monthly rent (all units)",
+   "taxes": "Municipal + school taxes / year",
+   "down": "Down payment",
+   "rate": "Interest rate",
+   "cf": "Monthly cash flow",
+   "cap": "Cap rate",
+   "coc": "Cash-on-cash",
+   "dscr": "DSCR",
+   "pay": "Mortgage / month",
+   "noi": "NOI / year",
+   "split": "Where the rent goes",
+   "s_mort": "Mortgage",
+   "s_tax": "Taxes",
+   "s_ops": "Vacancy, upkeep, management, insurance",
+   "s_cf": "Cash flow",
+   "signal": "Quick signal",
+   "strong": "Strong",
+   "fair": "Worth a look",
+   "weak": "Weak",
+   "neg": "Negative cash flow",
+   "assume": "Assumes 25-year amortization, 5% vacancy, 5% maintenance, 5% management and $600/yr insurance. Indicative only.",
+   "cta": "See the full analysis",
+   "cta_note": "Get your PlexAi score with comparables and zoning",
+   "example": "Example: duplex in Saguenay",
+   "reset": "Reset"
   }
  },
  "fr": {
@@ -1077,6 +1110,39 @@
      "Nouveau"
     ]
    ]
+  },
+  "calc": {
+   "nav": "Essayer",
+   "kick": "Essayez maintenant",
+   "h_a": "Faites le calcul",
+   "h_b": "sur n’importe quel plex.",
+   "sub": "Glissez les curseurs. C’est une estimation rapide — l’analyse complète de PlexAi ajoute les comparables, le zonage, la taxe de bienvenue et le risque.",
+   "price": "Prix d’achat",
+   "rent": "Loyers mensuels (tous les logements)",
+   "taxes": "Taxes municipales + scolaires / an",
+   "down": "Mise de fonds",
+   "rate": "Taux d’intérêt",
+   "cf": "Flux de trésorerie mensuel",
+   "cap": "Taux de cap.",
+   "coc": "Rendement comptant",
+   "dscr": "RCD",
+   "pay": "Hypothèque / mois",
+   "noi": "RNE / an",
+   "split": "Où vont les loyers",
+   "s_mort": "Hypothèque",
+   "s_tax": "Taxes",
+   "s_ops": "Inoccupation, entretien, gestion, assurance",
+   "s_cf": "Flux de trésorerie",
+   "signal": "Signal rapide",
+   "strong": "Fort",
+   "fair": "À considérer",
+   "weak": "Faible",
+   "neg": "Flux négatif",
+   "assume": "Hypothèses : amortissement 25 ans, inoccupation 5 %, entretien 5 %, gestion 5 % et assurance 600 $/an. À titre indicatif.",
+   "cta": "Voir l’analyse complète",
+   "cta_note": "Obtenez votre score PlexAi avec comparables et zonage",
+   "example": "Exemple : duplex à Saguenay",
+   "reset": "Réinitialiser"
   }
  }
 }
