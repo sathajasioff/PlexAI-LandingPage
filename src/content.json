@@ -349,7 +349,53 @@
     "Deal score",
     "8.4 / 10 · Strong"
    ]
-  ]
+  ],
+  "search_label": "Smart search",
+  "analyze": "Analyze",
+  "results_label": "Matches",
+  "queries": [
+   "Triplex in Rosemont under $900k, 5%+ cap, cash-flow positive",
+   "Duplex with positive cash flow, 15%+ below market",
+   "Price drops this week, AI score 70+"
+  ],
+  "results": [
+   [
+    "1852–1854 Rue Wöhler",
+    "Saguenay · Duplex",
+    "$199,900",
+    "95",
+    "−27.3% below market"
+   ],
+   [
+    "434–438B Rue Principale O.",
+    "Magog",
+    "$695,000",
+    "",
+    "Matches AI score ≥ 70"
+   ],
+   [
+    "39 Chemin Caron",
+    "Notre-Dame-de-Pontmain",
+    "$39,900",
+    "",
+    "Matches AI score ≥ 70"
+   ]
+  ],
+  "sources_label": "Built on official data",
+  "sources": [
+   "Assessment roll",
+   "Municipal zoning bylaws",
+   "Comparable sales",
+   "Welcome-tax brackets",
+   "Market rents"
+  ],
+  "toggle_hint": "Flip the switch",
+  "bento_h_a": "Everything you need",
+  "bento_h_b": "to judge a deal.",
+  "story_k": "How it works",
+  "quote_k": "What investors say",
+  "prev": "Previous",
+  "next": "Next"
  },
  "fr": {
   "lang": "fr",
@@ -701,6 +747,52 @@
     "Score de l’occasion",
     "8,4 / 10 · Forte"
    ]
-  ]
+  ],
+  "search_label": "Recherche intelligente",
+  "analyze": "Analyser",
+  "results_label": "Correspondances",
+  "queries": [
+   "Triplex à Rosemont sous 900 k$, cap 5 %+, flux positif",
+   "Duplex à flux positif, 15 %+ sous le marché",
+   "Baisses de prix cette semaine, score IA 70+"
+  ],
+  "results": [
+   [
+    "1852–1854 Rue Wöhler",
+    "Saguenay · Duplex",
+    "199 900 $",
+    "95",
+    "−27,3 % sous le marché"
+   ],
+   [
+    "434–438B Rue Principale O.",
+    "Magog",
+    "695 000 $",
+    "",
+    "Correspond : score IA ≥ 70"
+   ],
+   [
+    "39 Chemin Caron",
+    "Notre-Dame-de-Pontmain",
+    "39 900 $",
+    "",
+    "Correspond : score IA ≥ 70"
+   ]
+  ],
+  "sources_label": "Fondé sur des données officielles",
+  "sources": [
+   "Rôle d’évaluation",
+   "Règlements de zonage",
+   "Ventes comparables",
+   "Barèmes de la taxe de bienvenue",
+   "Loyers du marché"
+  ],
+  "toggle_hint": "Basculez l’interrupteur",
+  "bento_h_a": "Tout ce qu’il faut",
+  "bento_h_b": "pour juger une occasion.",
+  "story_k": "Comment ça marche",
+  "quote_k": "Ce qu’en disent les investisseurs",
+  "prev": "Précédent",
+  "next": "Suivant"
  }
 }
