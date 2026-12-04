@@ -28,7 +28,7 @@ const Cross = () => (
 const Logo = () => <img src="/logo-96.png" alt="" width="22" height="29" className="logo-img" />;
 
 /* ------------------------------------------------------------------ Nav */
-function Nav({ t, lang, setLang }) {
+function Nav({ t, lang, setLang, theme, setTheme }) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
@@ -50,6 +50,13 @@ function Nav({ t, lang, setLang }) {
             <button type="button" aria-pressed={lang === 'fr'} onClick={() => setLang('fr')}>FR</button>
             <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</button>
           </div>
+          <button type="button" className="theme-btn" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} aria-label={theme === 'light' ? 'Dark mode' : 'Light mode'} title={theme === 'light' ? 'Dark mode' : 'Light mode'}>
+            {theme === 'light' ? (
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
+            ) : (
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+            )}
+          </button>
           <a href="https://www.plexai.ca/login" className="nav-login hide-md">{t.login}</a>
           <a href="#contact" className="btn btn-brand btn-sm">{t.cta_nav}</a>
         </div>
@@ -115,7 +122,8 @@ function Hero({ t }) {
             <span className="console-go">{t.analyze}</span>
           </div>
           <div className={`console-results ${phase === 'results' ? 'is-on' : ''}`} aria-hidden={phase !== 'results'}>
-            <div className="results-k">{t.results_label} · 3</div>
+            <div className="results-k">{phase === 'results' ? `${t.results_label} · 3` : (t.lang === 'en' ? 'Searching the market…' : 'Recherche dans le marché…')}</div>
+            <div className="results-skel" aria-hidden="true">{[0, 1, 2].map((k) => <div className="skel" key={k}><i /><i /><i /></div>)}</div>
             <div className="results">
               {order.map((ri, k) => {
                 const [addr, city, price, score, note] = t.results[ri];
@@ -504,8 +512,22 @@ function Footer({ t }) {
   );
 }
 
+function initialTheme() {
+  try {
+    const saved = window.localStorage.getItem('plexai-theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch (e) { /* ignore */ }
+  return 'light';
+}
+
 export default function App() {
   const [lang, setLangState] = useState(initialLang);
+  const [theme, setThemeState] = useState(initialTheme);
+  const setTheme = (th) => {
+    setThemeState(th);
+    try { window.localStorage.setItem('plexai-theme', th); } catch (e) { /* ignore */ }
+  };
+  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
   const t = CONTENT[lang];
   const setLang = (l) => {
     setLangState(l);
@@ -519,7 +541,7 @@ export default function App() {
   useReveal(lang);
   return (
     <div className="page">
-      <Nav t={t} lang={lang} setLang={setLang} />
+      <Nav t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} />
       <main>
         <Hero t={t} />
         <Toggle t={t} />
