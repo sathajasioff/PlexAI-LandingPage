@@ -581,8 +581,8 @@ export default function App() {
       <Nav t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} />
       <main>
         <Hero t={t} />
-        <KeyFeatures t={t} />
         <Compare t={t} />
+        <KeyFeatures t={t} />
         <DealChecker t={t} lang={lang} />
         <Steps t={t} lang={lang} />
         <Inside t={t} lang={lang} />

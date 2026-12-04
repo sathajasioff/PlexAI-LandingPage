@@ -812,3 +812,5 @@ a { color: var(--accent); }
 .kf-b { font-size: 14px; line-height: 1.55; color: var(--muted); margin: 8px auto 0; max-width: 220px; }
 @media (max-width: 900px) { .kf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .kf { padding: 48px 18px 40px; } .kf-grid { gap: 28px 12px; } .kf-b { font-size: 13px; } }
+
+.kf-sec { padding: 96px 0 8px; }
