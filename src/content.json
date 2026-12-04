@@ -264,6 +264,10 @@
      [
       "/calculator",
       "Deal calculator"
+     ],
+     [
+      "/pricing",
+      "Pricing"
      ]
     ]
    ],
@@ -658,6 +662,70 @@
     "Zoning estimates always marked “confirm with the city”"
    ],
    "note": "Sample figures for illustration. Your score is calculated from each listing’s real data."
+  },
+  "pricing": {
+   "title": "PlexAi — Pricing",
+   "nav": "Pricing",
+   "kick": "Pricing",
+   "h_a": "One price.",
+   "h_b": "Every feature.",
+   "sub": "Two plans, the same full access. Pick how long you want to hunt for deals.",
+   "plans": [
+    {
+     "id": "six",
+     "name": "6 months",
+     "price": "$759",
+     "per": "CAD · billed once for 6 months",
+     "eq": "≈ $126.50 / month",
+     "cta": "Choose 6 months",
+     "badge": ""
+    },
+    {
+     "id": "year",
+     "name": "1 year",
+     "price": "$1,499",
+     "per": "CAD · billed once for 12 months",
+     "eq": "≈ $124.92 / month",
+     "cta": "Choose 1 year",
+     "badge": "Best value",
+     "save": "Save $19 vs two 6-month plans"
+    }
+   ],
+   "inc_t": "Everything in PlexAi",
+   "inc": [
+    "AI score 0–100 on every Quebec listing",
+    "Deep analysis on your own down payment and rate",
+    "Zoning & development potential",
+    "Comparable sales and price history",
+    "Market alerts for new matches and price drops",
+    "Bilingual AI verdicts (FR / EN)",
+    "Export your analysis to PDF"
+   ],
+   "secure": "Secure checkout",
+   "demo_t": "Not sure yet?",
+   "demo_b": "Book a free walkthrough and see PlexAi on the markets you watch.",
+   "demo_cta": "Book a demo",
+   "form_t": "Get started",
+   "form_b": "Leave your details and our team will set up your plan with you.",
+   "faq_t": "Pricing questions",
+   "faqs": [
+    [
+     "What is the difference between the two plans?",
+     "Only the length. Both include every PlexAi feature; the 1-year plan costs a little less per month."
+    ],
+    [
+     "Is it a one-time payment?",
+     "Each plan is paid once for its full period — 6 months or 12 months."
+    ],
+    [
+     "Can I see PlexAi before I pay?",
+     "Yes. Book a demo and we will walk you through it on the markets you care about."
+    ],
+    [
+     "Which currency are the prices in?",
+     "All prices are in Canadian dollars (CAD)."
+    ]
+   ]
   }
  },
  "fr": {
@@ -925,6 +993,10 @@
      [
       "/calculator",
       "Calculateur"
+     ],
+     [
+      "/pricing",
+      "Tarifs"
      ]
     ]
    ],
@@ -1319,6 +1391,70 @@
     "Estimations de zonage toujours « à confirmer avec la ville »"
    ],
    "note": "Chiffres d’exemple à titre illustratif. Votre score est calculé à partir des vraies données de chaque inscription."
+  },
+  "pricing": {
+   "title": "PlexAi — Tarifs",
+   "nav": "Tarifs",
+   "kick": "Tarifs",
+   "h_a": "Un prix.",
+   "h_b": "Toutes les fonctionnalités.",
+   "sub": "Deux forfaits, le même accès complet. Choisissez la durée de votre chasse aux occasions.",
+   "plans": [
+    {
+     "id": "six",
+     "name": "6 mois",
+     "price": "759 $",
+     "per": "CAD · payé une fois pour 6 mois",
+     "eq": "≈ 126,50 $ / mois",
+     "cta": "Choisir 6 mois",
+     "badge": ""
+    },
+    {
+     "id": "year",
+     "name": "1 an",
+     "price": "1 499 $",
+     "per": "CAD · payé une fois pour 12 mois",
+     "eq": "≈ 124,92 $ / mois",
+     "cta": "Choisir 1 an",
+     "badge": "Meilleure valeur",
+     "save": "Économisez 19 $ vs deux forfaits de 6 mois"
+    }
+   ],
+   "inc_t": "Tout PlexAi",
+   "inc": [
+    "Score IA de 0 à 100 sur chaque inscription au Québec",
+    "Analyse approfondie selon votre mise de fonds et votre taux",
+    "Zonage et potentiel de développement",
+    "Ventes comparables et historique des prix",
+    "Alertes pour nouvelles occasions et baisses de prix",
+    "Verdicts IA bilingues (FR / EN)",
+    "Export de votre analyse en PDF"
+   ],
+   "secure": "Paiement sécurisé",
+   "demo_t": "Pas encore sûr ?",
+   "demo_b": "Réservez une démonstration gratuite et voyez PlexAi sur vos marchés.",
+   "demo_cta": "Réserver une démo",
+   "form_t": "Commencer",
+   "form_b": "Laissez vos coordonnées et notre équipe configurera votre forfait avec vous.",
+   "faq_t": "Questions sur les tarifs",
+   "faqs": [
+    [
+     "Quelle est la différence entre les deux forfaits ?",
+     "Seulement la durée. Les deux incluent toutes les fonctionnalités de PlexAi; le forfait d’un an coûte un peu moins par mois."
+    ],
+    [
+     "Est-ce un paiement unique ?",
+     "Chaque forfait est payé une fois pour toute sa durée — 6 mois ou 12 mois."
+    ],
+    [
+     "Puis-je voir PlexAi avant de payer ?",
+     "Oui. Réservez une démo et nous vous le présenterons sur les marchés qui vous intéressent."
+    ],
+    [
+     "Dans quelle devise sont les prix ?",
+     "Tous les prix sont en dollars canadiens (CAD)."
+    ]
+   ]
   }
  }
 }

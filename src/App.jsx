@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import CONTENT from './content.json';
 import DealChecker from './DealChecker.jsx';
 import ScoreExplainer from './ScoreExplainer.jsx';
+import Pricing from './Pricing.jsx';
 import { useSmoothScroll, useReveal, SplitText, CountUp, prefersReducedMotion } from './anim.jsx';
 
 const img = (lang, name) => `/images/${lang}/${name}.png`;
@@ -40,7 +41,7 @@ function Nav({ t, lang, setLang, theme, setTheme }) {
   return (
     <header className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="nav-pill">
-        <a href={IS_CALC ? '/' : '#top'} className="brand"><Logo /><span>PlexAi</span></a>
+        <a href={IS_SUB ? '/' : '#top'} className="brand"><Logo /><span>PlexAi</span></a>
         <nav className="nav-links hide-md" aria-label="Main">
           <a href={hrefFix('#score')}>{t.score.nav}</a>
           <a href={hrefFix('#comment')}>{t.nav3}</a>
@@ -558,9 +559,16 @@ function initialTheme() {
   return 'light';
 }
 
-const IS_CALC = typeof window !== 'undefined' && /^\/(calculator|calculateur)\/?$/.test(window.location.pathname);
+const PATH = typeof window !== 'undefined' ? window.location.pathname : '/';
+const IS_CALC = /^\/(calculator|calculateur)\/?$/.test(PATH);
+const IS_PRICING = /^\/(pricing|tarifs)\/?$/.test(PATH);
+const IS_SUB = IS_CALC || IS_PRICING;
 /** On the calculator page, in-page anchors that only exist on the homepage point back to it. */
-const hrefFix = (h) => (IS_CALC && h.startsWith('#') && !['#contact', '#essai', '#top'].includes(h) ? `/${h}` : h);
+const hrefFix = (h) => {
+  if (!IS_SUB || !h.startsWith('#') || h === '#top') return h;
+  if (IS_CALC && (h === '#contact' || h === '#essai')) return h;
+  return `/${h}`;
+};
 
 export default function App() {
   const [lang, setLangState] = useState(initialLang);
@@ -577,14 +585,18 @@ export default function App() {
   };
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = IS_CALC ? t.calc.page_title : t.title;
+    document.title = IS_CALC ? t.calc.page_title : IS_PRICING ? t.pricing.title : t.title;
   }, [lang]);
   useSmoothScroll();
   useReveal(lang);
   return (
     <div className="page">
       <Nav t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} />
-      {IS_CALC ? (
+      {IS_PRICING ? (
+        <main className="pricing-page">
+          <Pricing t={t} LeadForm={LeadForm} />
+        </main>
+      ) : IS_CALC ? (
         <main className="calc-page">
           <DealChecker t={t} lang={lang} />
           <LeadForm t={t} />
