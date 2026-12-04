@@ -570,7 +570,8 @@
    "cta_note": "Get your PlexAi score with comparables and zoning",
    "example": "Example: duplex in Saguenay",
    "reset": "Reset",
-   "cash": "Cash to close"
+   "cash": "Cash to close",
+   "yours": "Your numbers"
   },
   "kf": {
    "kick": "Key features",
@@ -1168,7 +1169,8 @@
    "cta_note": "Obtenez votre score PlexAi avec comparables et zonage",
    "example": "Exemple : duplex à Saguenay",
    "reset": "Réinitialiser",
-   "cash": "Comptant requis"
+   "cash": "Comptant requis",
+   "yours": "Vos chiffres"
   },
   "kf": {
    "kick": "Fonctionnalités clés",

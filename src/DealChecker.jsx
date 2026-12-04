@@ -81,7 +81,7 @@ export default function DealChecker({ t, lang }) {
         <div className="dc reveal">
           <div className="dc-inputs">
             <div className="dc-top">
-              <span className="dc-example mono">{c.example}</span>
+              <span className="dc-example mono">{isDefault ? c.example : c.yours}</span>
               {!isDefault ? <button type="button" className="dc-reset" onClick={() => setV(DEFAULTS)}>{c.reset}</button> : null}
             </div>
             <Slider label={c.price} value={v.price} min={100000} max={2000000} step={5000} onChange={set('price')} fmt={money} />

@@ -726,7 +726,9 @@ a { color: var(--accent); }
 .dc-field input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--b1); box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.5); transition: transform 0.2s; }
 .dc-field input[type='range']::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 2px solid var(--b1); box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.5); }
 .dc-field input[type='range']:active::-webkit-slider-thumb { transform: scale(1.15); }
-.dc-field input[type='range']:focus-visible { outline: 2px solid var(--b1); outline-offset: 6px; }
+.dc-field input[type='range']:focus { outline: none; }
+.dc-field input[type='range']:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.25), 0 4px 12px -2px rgba(37, 99, 235, 0.5); }
+.dc-field input[type='range']:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.25); }
 .dc-assume { margin: auto 0 0; font-size: 12.5px; line-height: 1.55; color: var(--dim); }
 
 .dc-out { padding: 30px; display: flex; flex-direction: column; gap: 20px; background: radial-gradient(circle at 100% 0%, var(--accent-soft), transparent 55%), var(--bg-2); }
