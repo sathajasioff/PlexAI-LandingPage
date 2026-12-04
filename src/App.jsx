@@ -60,7 +60,6 @@ function Nav({ t, lang, setLang, theme, setTheme }) {
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
             )}
           </button>
-          <a href={IS_CALC ? '#essai' : '/calculator'} className="nav-login hide-md">{t.calc.page_link}</a>
           <a href="https://www.plexai.ca/login" className="nav-login hide-md">{t.login}</a>
           <a href="#contact" className="btn btn-brand btn-sm">{t.cta_nav}</a>
         </div>
