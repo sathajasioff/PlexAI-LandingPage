@@ -1,7 +1,16 @@
 import { useMemo, useState } from 'react';
 import { SplitText } from './anim.jsx';
 
-const DEFAULTS = { price: 199900, rent: 1900, taxes: 3400, down: 20, rate: 5.5 };
+const DEFAULTS = { price: 199900, rent: 1900, taxes: 3400, down: 20, rate: 4.5 };
+const CLOSING = 2000; // notary, inspection, adjustments (estimate)
+
+/** Quebec welcome tax (droits de mutation), 2026 general brackets. Montréal and some cities add higher brackets. */
+export function welcomeTax(price) {
+  const b = [[62900, 0.005], [315000, 0.01], [Infinity, 0.015]];
+  let tax = 0, prev = 0;
+  for (const [cap, rate] of b) { if (price > prev) tax += (Math.min(price, cap) - prev) * rate; prev = cap; }
+  return tax;
+}
 
 /** Canadian fixed-rate mortgage: interest compounded semi-annually, paid monthly. */
 function monthlyPayment(loan, ratePct, years = 25) {
@@ -22,7 +31,8 @@ export function analyse({ price, rent, taxes, down, rate }) {
   const pay = monthlyPayment(loan, rate);
   const debt = pay * 12;
   const cfYear = noi - debt;
-  const cash = price * (down / 100);
+  const wtax = welcomeTax(price);
+  const cash = price * (down / 100) + wtax + CLOSING;
   const cap = price > 0 ? (noi / price) * 100 : 0;
   const coc = cash > 0 ? (cfYear / cash) * 100 : 0;
   const dscr = debt > 0 ? noi / debt : 0;
@@ -31,7 +41,7 @@ export function analyse({ price, rent, taxes, down, rate }) {
   pts += dscr >= 1.25 ? 2 : dscr >= 1.1 ? 1 : 0;
   pts += cfYear > 0 ? 1 : 0;
   const signal = cfYear < 0 ? 'neg' : pts >= 4 ? 'strong' : pts >= 2 ? 'fair' : 'weak';
-  return { gross, noi, pay, cfMonth: cfYear / 12, cap, coc, dscr, signal, pts,
+  return { gross, noi, pay, cash, wtax, cfMonth: cfYear / 12, cap, coc, dscr, signal, pts,
     split: { mort: debt, tax: taxes, ops: vacancy + upkeep + mgmt + insurance, cf: Math.max(cfYear, 0) } };
 }
 
@@ -101,6 +111,7 @@ export default function DealChecker({ t, lang }) {
               <div><span>{c.dscr}</span><b className={r.dscr < 1 ? 'neg' : ''}>{num(r.dscr)}</b></div>
               <div><span>{c.pay}</span><b>{money(r.pay)}</b></div>
               <div><span>{c.noi}</span><b className={r.noi < 0 ? 'neg' : ''}>{money(r.noi)}</b></div>
+              <div><span>{c.cash}</span><b>{money(r.cash)}</b></div>
             </div>
 
             <div className="dc-split">

@@ -565,11 +565,12 @@
    "fair": "Worth a look",
    "weak": "Weak",
    "neg": "Negative cash flow",
-   "assume": "Assumes 25-year amortization, 5% vacancy, 5% maintenance, 5% management and $600/yr insurance. Indicative only.",
+   "assume": "Assumes 25-year amortization, 5% vacancy, 5% maintenance, 5% management, $600/yr insurance, Quebec welcome tax (general brackets) and $2,000 closing costs. Indicative only.",
    "cta": "See the full analysis",
    "cta_note": "Get your PlexAi score with comparables and zoning",
    "example": "Example: duplex in Saguenay",
-   "reset": "Reset"
+   "reset": "Reset",
+   "cash": "Cash to close"
   }
  },
  "fr": {
@@ -1138,11 +1139,12 @@
    "fair": "À considérer",
    "weak": "Faible",
    "neg": "Flux négatif",
-   "assume": "Hypothèses : amortissement 25 ans, inoccupation 5 %, entretien 5 %, gestion 5 % et assurance 600 $/an. À titre indicatif.",
+   "assume": "Hypothèses : amortissement 25 ans, inoccupation 5 %, entretien 5 %, gestion 5 %, assurance 600 $/an, taxe de bienvenue (barème général) et 2 000 $ de frais de clôture. À titre indicatif.",
    "cta": "Voir l’analyse complète",
    "cta_note": "Obtenez votre score PlexAi avec comparables et zonage",
    "example": "Exemple : duplex à Saguenay",
-   "reset": "Réinitialiser"
+   "reset": "Réinitialiser",
+   "cash": "Comptant requis"
   }
  }
 }

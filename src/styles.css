@@ -786,3 +786,5 @@ a { color: var(--accent); }
 .dc-grid > div { grid-column: span 2; }
 .dc-grid > div:nth-child(4), .dc-grid > div:nth-child(5) { grid-column: span 3; }
 @media (max-width: 520px) { .dc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dc-grid > div, .dc-grid > div:nth-child(4) { grid-column: span 1; } .dc-grid > div:nth-child(5) { grid-column: span 2; } }
+.dc-grid > div:nth-child(4), .dc-grid > div:nth-child(5), .dc-grid > div:nth-child(6) { grid-column: span 2; }
+@media (max-width: 520px) { .dc-grid > div, .dc-grid > div:nth-child(4), .dc-grid > div:nth-child(5), .dc-grid > div:nth-child(6) { grid-column: span 1; } }
