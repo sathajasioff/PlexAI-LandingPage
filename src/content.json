@@ -395,7 +395,75 @@
   "story_k": "How it works",
   "quote_k": "What investors say",
   "prev": "Previous",
-  "next": "Next"
+  "next": "Next",
+  "viz": {
+   "sat": "Satellite",
+   "zone_t": "Zoning rules",
+   "zone_l": [
+    "Montréal",
+    "Québec City",
+    "Laval",
+    "Longueuil"
+   ],
+   "zone_s": "Decoded today",
+   "allin": "All-in deal",
+   "allin_rows": [
+    [
+     "Purchase",
+     "$199,900"
+    ],
+    [
+     "Welcome tax",
+     "$1,684"
+    ],
+    [
+     "Closing",
+     "$2,500"
+    ]
+   ],
+   "fin_rows": [
+    [
+     "Offer price",
+     "$199,900"
+    ],
+    [
+     "Down payment",
+     "20%  ·  $39,980"
+    ],
+    [
+     "Interest rate",
+     "5.50%"
+    ],
+    [
+     "Amortization",
+     "25 years"
+    ]
+   ],
+   "fin_pay": "Payment, per month",
+   "fin_payv": "$976",
+   "fin_cash": "Cash to close",
+   "fin_cashv": "$41,664",
+   "ph_points": [
+    [
+     "Sep 26",
+     "$249,000",
+     "Listed"
+    ],
+    [
+     "Nov 4",
+     "$225,000",
+     "−$24,000"
+    ],
+    [
+     "Nov 23",
+     "$199,900",
+     "−$25,100"
+    ]
+   ],
+   "ph_total": "Total drop",
+   "ph_totalv": "−$49,100",
+   "stats_t": "The market, live"
+  }
  },
  "fr": {
   "lang": "fr",
@@ -793,6 +861,74 @@
   "story_k": "Comment ça marche",
   "quote_k": "Ce qu’en disent les investisseurs",
   "prev": "Précédent",
-  "next": "Suivant"
+  "next": "Suivant",
+  "viz": {
+   "sat": "Satellite",
+   "zone_t": "Règlement de zonage",
+   "zone_l": [
+    "Montréal",
+    "Québec",
+    "Laval",
+    "Longueuil"
+   ],
+   "zone_s": "Décodé aujourd’hui",
+   "allin": "Opération complète",
+   "allin_rows": [
+    [
+     "Achat",
+     "199 900 $"
+    ],
+    [
+     "Taxe de bienvenue",
+     "1 684 $"
+    ],
+    [
+     "Frais de clôture",
+     "2 500 $"
+    ]
+   ],
+   "fin_rows": [
+    [
+     "Prix d’offre",
+     "199 900 $"
+    ],
+    [
+     "Mise de fonds",
+     "20 %  ·  39 980 $"
+    ],
+    [
+     "Taux d’intérêt",
+     "5,50 %"
+    ],
+    [
+     "Amortissement",
+     "25 ans"
+    ]
+   ],
+   "fin_pay": "Paiement mensuel",
+   "fin_payv": "976 $",
+   "fin_cash": "Comptant requis",
+   "fin_cashv": "41 664 $",
+   "ph_points": [
+    [
+     "26 sept.",
+     "249 000 $",
+     "Inscrit"
+    ],
+    [
+     "4 nov.",
+     "225 000 $",
+     "−24 000 $"
+    ],
+    [
+     "23 nov.",
+     "199 900 $",
+     "−25 100 $"
+    ]
+   ],
+   "ph_total": "Baisse totale",
+   "ph_totalv": "−49 100 $",
+   "stats_t": "Le marché, en direct"
+  }
  }
 }

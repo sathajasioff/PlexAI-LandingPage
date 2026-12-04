@@ -251,22 +251,80 @@ function Story({ t, lang }) {
 }
 
 /* ---------------------------------------------------- Bento grid */
-function BentoCard({ f, cls, image, lang, edge }) {
+function ZoningViz({ v, lang }) {
   return (
-    <article className={`bento-card reveal ${cls}`}>
-      <div className="bento-copy">
-        {f[4] ? <span className="tag">{edge}</span> : null}
-        <h3 className="h">{f[0]}</h3>
-        <p>{f[1]}</p>
+    <div className="viz viz-zoning">
+      <div className="sat">
+        <img src={`/images/${lang}/satellite.jpg`} alt="" loading="lazy" />
+        <span className="sat-pin" />
+        <span className="sat-k mono">{v.sat}</span>
       </div>
-      <div className="bento-img"><img src={img(lang, image)} alt={f[0]} loading="lazy" /></div>
-    </article>
+      <div className="zone-panel">
+        <div className="zp-k mono">{v.zone_t}</div>
+        <div className="zp-s">{v.zone_s}</div>
+        <div className="zp-cities">{v.zone_l.map((c) => <span key={c}>{c}</span>)}</div>
+        <div className="zp-k mono" style={{ marginTop: 16 }}>{v.allin}</div>
+        {v.allin_rows.map(([k, val]) => <div className="zp-row" key={k}><span>{k}</span><b>{val}</b></div>)}
+      </div>
+    </div>
+  );
+}
+
+function FinViz({ v }) {
+  return (
+    <div className="viz viz-fin">
+      {v.fin_rows.map(([k, val], i) => (
+        <div className="fin-row" key={k} style={{ transitionDelay: `${i * 90}ms` }}>
+          <span>{k}</span><b className="mono">{val}</b>
+        </div>
+      ))}
+      <div className="fin-bar"><i /></div>
+      <div className="fin-out">
+        <div><span>{v.fin_pay}</span><b>{v.fin_payv}</b></div>
+        <div className="sm"><span>{v.fin_cash}</span><b>{v.fin_cashv}</b></div>
+      </div>
+    </div>
+  );
+}
+
+function PriceViz({ v }) {
+  // step chart: 249k → 225k → 199.9k
+  const H = 120;
+  const y = (p) => 12 + ((260000 - p) / 80000) * (H - 24);
+  const pts = [[0, 249000], [56, 225000], [100, 199900]];
+  const path = `M0,${y(249000)} H56 V${y(225000)} H98 V${y(199900)}`;
+  return (
+    <div className="viz viz-price">
+      <svg viewBox={`0 0 100 ${H}`} preserveAspectRatio="none" className="ph-chart" aria-hidden="true">
+        <g className="ph-draw">
+        <defs><linearGradient id="phg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#37B9F7" stopOpacity="0.28" /><stop offset="1" stopColor="#37B9F7" stopOpacity="0" /></linearGradient></defs>
+        <path d={`${path} V${H} H0 Z`} fill="url(#phg)" className="ph-area" />
+        <path d={path} fill="none" stroke="#37B9F7" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
+        </g>
+      </svg>
+      <div className="ph-points">
+        {v.ph_points.map(([d, p, note], i) => (
+          <div className="ph-pt" key={d} style={{ transitionDelay: `${400 + i * 150}ms` }}>
+            <span className="mono">{d}</span><b>{p}</b><em className={i ? 'mint' : ''}>{note}</em>
+          </div>
+        ))}
+        <div className="ph-pt total"><span className="mono">{v.ph_total}</span><b className="mint">{v.ph_totalv}</b></div>
+      </div>
+    </div>
   );
 }
 
 function Bento({ t, lang }) {
   const nums = ['336', t.lang === 'en' ? '1,081' : '1 081', '0–100', '24/7'];
   const [fin, price, zoning, live] = t.feats;
+  const v = t.viz;
+  const Head = ({ f, edge }) => (
+    <div className="bento-copy">
+      {f[4] ? <span className="tag">{edge}</span> : null}
+      <h3 className="h">{f[0]}</h3>
+      <p>{f[1]}</p>
+    </div>
+  );
   return (
     <section id="produit" className="sec">
       <div className="wrap">
@@ -275,11 +333,16 @@ function Bento({ t, lang }) {
           <SplitText className="h h2" text={t.bento_h_a} accent={t.bento_h_b} />
         </div>
         <div className="bento">
-          <BentoCard f={zoning} cls="b-zoning" image="zoning" lang={lang} edge={t.edge} />
-          <div className="bento-card reveal b-stat"><span>{t.stats_l[0]}</span><b className="h"><CountUp value={nums[0]} /></b></div>
-          <div className="bento-card reveal b-stat"><span>{t.stats_l[1]}</span><b className="h"><CountUp value={nums[1]} /></b></div>
-          <div className="bento-card reveal b-flow">
+          <article className="bento-card reveal span2"><Head f={zoning} edge={t.edge} /><ZoningViz v={v} lang={lang} /></article>
+          <article className="bento-card reveal">
+            <Head f={live} edge={t.edge} />
+            <div className="viz viz-live"><img src={img(lang, 'live')} alt={live[0]} loading="lazy" /></div>
+          </article>
+          <article className="bento-card reveal"><Head f={fin} edge={t.edge} /><FinViz v={v} /></article>
+          <article className="bento-card reveal span2"><Head f={price} edge={t.edge} /><PriceViz v={v} /></article>
+          <article className="bento-card reveal span2 b-flow">
             <h3 className="h">{t.dia_h_a} <span className="grad">{t.dia_h_b}</span></h3>
+            <p className="flow-sub">{t.dia_sub}</p>
             <div className="flow">
               <div className="flow-step"><span>{t.dia1[0]}</span><b>{t.dia1[1]}</b></div>
               <i className="flow-line" />
@@ -287,16 +350,13 @@ function Bento({ t, lang }) {
               <i className="flow-line" />
               <div className="flow-step end"><span>{t.dia3[0]}</span><b>{t.dia3[1]}</b></div>
             </div>
-            <p className="note">{t.dia_note}</p>
-          </div>
-          <BentoCard f={fin} cls="b-fin" image="fin" lang={lang} edge={t.edge} />
-          <div className="bento-card reveal b-live">
-            <div className="bento-copy"><h3 className="h">{live[0]}</h3><p>{live[1]}</p></div>
-            <div className="live-wrap"><img src={img(lang, 'live')} alt={live[0]} loading="lazy" /></div>
-          </div>
-          <BentoCard f={price} cls="b-price" image="price" lang={lang} edge={t.edge} />
-          <div className="bento-card reveal b-stat"><span>{t.stats_l[2]}</span><b className="h"><CountUp value={nums[2]} /></b></div>
-          <div className="bento-card reveal b-stat"><span>{t.stats_l[3]}</span><b className="h"><CountUp value={nums[3]} /></b></div>
+          </article>
+          <article className="bento-card reveal b-stats">
+            <div className="stats-k mono"><span className="pulse" />{v.stats_t}</div>
+            <div className="stats-grid">
+              {nums.map((n, i) => <div key={i}><b className="h"><CountUp value={n} /></b><span>{t.stats_l[i]}</span></div>)}
+            </div>
+          </article>
         </div>
       </div>
     </section>
