@@ -707,3 +707,6 @@ a { color: var(--accent); }
 
 .step2-wrap { display: flex; }
 .step2-wrap > .step2 { flex: 1; }
+
+/* dark mode: make the (white) GoHighLevel form transparent and dark-friendly */
+[data-theme='dark'] .lead-form iframe { filter: invert(1) hue-rotate(180deg) brightness(1.05); mix-blend-mode: screen; }
