@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { SplitText } from './anim.jsx';
 
-const DEFAULTS = { price: 199900, rent: 1900, taxes: 3400, down: 20, rate: 4.5 };
+const DEFAULTS = { price: 450000, rent: 3600, taxes: 4800, down: 20, rate: 4.5 }; // sample values, not a real listing
 const CLOSING = 2000; // notary, inspection, adjustments (estimate)
 
 /** Quebec welcome tax (droits de mutation), 2026 general brackets. Montréal and some cities add higher brackets. */

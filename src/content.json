@@ -568,7 +568,7 @@
    "assume": "Assumes 25-year amortization, 5% vacancy, 5% maintenance, 5% management, $600/yr insurance, Quebec welcome tax (general brackets) and $2,000 closing costs. Indicative only.",
    "cta": "See the full analysis",
    "cta_note": "Get your PlexAi score with comparables and zoning",
-   "example": "Example: duplex in Saguenay",
+   "example": "Sample values",
    "reset": "Reset",
    "cash": "Cash to close",
    "yours": "Your numbers"
@@ -596,6 +596,62 @@
      "Get notified the moment a match or price drop appears"
     ]
    ]
+  },
+  "score": {
+   "nav": "The score",
+   "kick": "How the score works",
+   "h_a": "No black box.",
+   "h_b": "Six signals you can check.",
+   "sub": "Every listing gets one 0–100 score. Here is what goes into it, and where each number comes from.",
+   "sample": "Sample deal · triplex",
+   "sample_score": "Sample score",
+   "conf": "Confidence",
+   "conf_v": "Moderate · 3 comparable sales",
+   "verdict": "Strong buy",
+   "factors": [
+    [
+     "Cap rate",
+     "Yearly return before financing: net operating income ÷ price.",
+     "Listing rents · market rents",
+     "6.96%"
+    ],
+    [
+     "Discount vs market",
+     "How the asking price compares with similar nearby sales.",
+     "Comparable sales",
+     "−8.0%"
+    ],
+    [
+     "Monthly cash flow",
+     "What is left after the mortgage and expenses, on your own down payment and rate.",
+     "Your financing",
+     "+$617/mo"
+    ],
+    [
+     "GRM",
+     "Price ÷ yearly gross rent. Lower means you pay less for each dollar of rent.",
+     "Listing data",
+     "10.4×"
+    ],
+    [
+     "Net operating income",
+     "Rent minus taxes, vacancy, upkeep, management and insurance.",
+     "Municipal & school taxes · assessment roll",
+     "$31,320/yr"
+    ],
+    [
+     "Comparables",
+     "How many similar sales back the estimate. Fewer sales lowers the confidence level.",
+     "Comparable sales",
+     "3 sales"
+    ]
+   ],
+   "trust": [
+    "A confidence level on every verdict",
+    "Tap any card in the app to see the math",
+    "Zoning estimates always marked “confirm with the city”"
+   ],
+   "note": "Sample figures for illustration. Your score is calculated from each listing’s real data."
   }
  },
  "fr": {
@@ -1167,7 +1223,7 @@
    "assume": "Hypothèses : amortissement 25 ans, inoccupation 5 %, entretien 5 %, gestion 5 %, assurance 600 $/an, taxe de bienvenue (barème général) et 2 000 $ de frais de clôture. À titre indicatif.",
    "cta": "Voir l’analyse complète",
    "cta_note": "Obtenez votre score PlexAi avec comparables et zonage",
-   "example": "Exemple : duplex à Saguenay",
+   "example": "Valeurs d’exemple",
    "reset": "Réinitialiser",
    "cash": "Comptant requis",
    "yours": "Vos chiffres"
@@ -1195,6 +1251,62 @@
      "Soyez averti dès qu’une occasion ou une baisse de prix apparaît"
     ]
    ]
+  },
+  "score": {
+   "nav": "Le score",
+   "kick": "Comment fonctionne le score",
+   "h_a": "Pas de boîte noire.",
+   "h_b": "Six signaux vérifiables.",
+   "sub": "Chaque inscription reçoit un score de 0 à 100. Voici ce qui le compose, et d’où vient chaque chiffre.",
+   "sample": "Exemple · triplex",
+   "sample_score": "Score d’exemple",
+   "conf": "Confiance",
+   "conf_v": "Modérée · 3 ventes comparables",
+   "verdict": "Achat fort",
+   "factors": [
+    [
+     "Taux de capitalisation",
+     "Rendement annuel avant financement : revenu net d’exploitation ÷ prix.",
+     "Loyers de l’inscription · loyers du marché",
+     "6,96 %"
+    ],
+    [
+     "Écart vs marché",
+     "Comment le prix demandé se compare aux ventes similaires à proximité.",
+     "Ventes comparables",
+     "−8,0 %"
+    ],
+    [
+     "Flux de trésorerie mensuel",
+     "Ce qui reste après l’hypothèque et les dépenses, selon votre mise de fonds et votre taux.",
+     "Votre financement",
+     "+617 $/mois"
+    ],
+    [
+     "MRB",
+     "Prix ÷ loyers bruts annuels. Plus bas, vous payez moins pour chaque dollar de loyer.",
+     "Données de l’inscription",
+     "10,4×"
+    ],
+    [
+     "Revenu net d’exploitation",
+     "Loyers moins taxes, inoccupation, entretien, gestion et assurance.",
+     "Taxes municipales et scolaires · rôle d’évaluation",
+     "31 320 $/an"
+    ],
+    [
+     "Comparables",
+     "Combien de ventes similaires appuient l’estimation. Moins de ventes abaisse le niveau de confiance.",
+     "Ventes comparables",
+     "3 ventes"
+    ]
+   ],
+   "trust": [
+    "Un niveau de confiance sur chaque verdict",
+    "Touchez une carte dans l’app pour voir le calcul",
+    "Estimations de zonage toujours « à confirmer avec la ville »"
+   ],
+   "note": "Chiffres d’exemple à titre illustratif. Votre score est calculé à partir des vraies données de chaque inscription."
   }
  }
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import CONTENT from './content.json';
 import DealChecker from './DealChecker.jsx';
+import ScoreExplainer from './ScoreExplainer.jsx';
 import { useSmoothScroll, useReveal, SplitText, CountUp, prefersReducedMotion } from './anim.jsx';
 
 const img = (lang, name) => `/images/${lang}/${name}.png`;
@@ -29,7 +30,7 @@ const Cross = () => (
 const Logo = () => <img src="/logo-96.png" alt="" width="22" height="29" className="logo-img" />;
 
 /* ------------------------------------------------------------------ Nav */
-function Nav({ t, lang, setLang, theme, setTheme }) {
+function Nav({ t, lang, setLang, theme, setTheme, variant }) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
@@ -42,7 +43,7 @@ function Nav({ t, lang, setLang, theme, setTheme }) {
         <a href="#top" className="brand"><Logo /><span>PlexAi</span></a>
         <nav className="nav-links hide-md" aria-label="Main">
           <a href="#comparer">{t.nav2}</a>
-          <a href="#essai">{t.calc.nav}</a>
+          {variant === 'score' ? <a href="#score">{t.score.nav}</a> : <a href="#essai">{t.calc.nav}</a>}
           <a href="#comment">{t.nav3}</a>
           <a href="#produit">{t.nav1}</a>
           <a href="#faq">{t.nav4}</a>
@@ -557,6 +558,9 @@ function initialTheme() {
   return 'light';
 }
 
+// Preview switch for the section after "Key features": ?section=score shows the score explainer instead of the deal checker.
+const variant = (() => { try { return new URLSearchParams(window.location.search).get('section') === 'score' ? 'score' : 'checker'; } catch (e) { return 'checker'; } })();
+
 export default function App() {
   const [lang, setLangState] = useState(initialLang);
   const [theme, setThemeState] = useState(initialTheme);
@@ -578,12 +582,12 @@ export default function App() {
   useReveal(lang);
   return (
     <div className="page">
-      <Nav t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} />
+      <Nav t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} variant={variant} />
       <main>
         <Hero t={t} />
         <Compare t={t} />
         <KeyFeatures t={t} />
-        <DealChecker t={t} lang={lang} />
+        {variant === 'score' ? <ScoreExplainer t={t} /> : <DealChecker t={t} lang={lang} />}
         <Steps t={t} lang={lang} />
         <Inside t={t} lang={lang} />
         <Quotes t={t} />
