@@ -480,3 +480,7 @@ a:hover { color: #D3EEFD; }
   .showcase-img, .showcase-img img { border-radius: 9px; }
   .callout-dot { width: 9px; height: 9px; left: -4.5px; top: -4.5px; border-width: 1.5px; }
 }
+
+/* italic / gradient words: room for overhanging glyphs so nothing is clipped */
+.split-w { padding: 0 0.14em 0.16em 0.06em; margin: 0 -0.14em -0.16em -0.06em; }
+.split-i.accent { padding: 0 0.1em 0.08em 0.04em; margin: 0 -0.1em -0.08em -0.04em; }
