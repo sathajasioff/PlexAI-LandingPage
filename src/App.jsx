@@ -30,7 +30,7 @@ const Cross = () => (
 const Logo = () => <img src="/logo-96.png" alt="" width="22" height="29" className="logo-img" />;
 
 /* ------------------------------------------------------------------ Nav */
-function Nav({ t, lang, setLang, theme, setTheme, variant }) {
+function Nav({ t, lang, setLang, theme, setTheme }) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
@@ -40,13 +40,12 @@ function Nav({ t, lang, setLang, theme, setTheme, variant }) {
   return (
     <header className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="nav-pill">
-        <a href="#top" className="brand"><Logo /><span>PlexAi</span></a>
+        <a href={IS_CALC ? '/' : '#top'} className="brand"><Logo /><span>PlexAi</span></a>
         <nav className="nav-links hide-md" aria-label="Main">
-          <a href="#comparer">{t.nav2}</a>
-          {variant === 'score' ? <a href="#score">{t.score.nav}</a> : <a href="#essai">{t.calc.nav}</a>}
-          <a href="#comment">{t.nav3}</a>
-          <a href="#produit">{t.nav1}</a>
-          <a href="#faq">{t.nav4}</a>
+          <a href={hrefFix('#score')}>{t.score.nav}</a>
+          <a href={hrefFix('#comment')}>{t.nav3}</a>
+          <a href={hrefFix('#produit')}>{t.nav1}</a>
+          <a href={hrefFix('#faq')}>{t.nav4}</a>
         </nav>
         <div className="nav-actions">
           <div className="lang" role="group" aria-label="Language">
@@ -60,6 +59,7 @@ function Nav({ t, lang, setLang, theme, setTheme, variant }) {
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
             )}
           </button>
+          <a href={IS_CALC ? '#essai' : '/calculator'} className="nav-login hide-md">{t.calc.page_link}</a>
           <a href="https://www.plexai.ca/login" className="nav-login hide-md">{t.login}</a>
           <a href="#contact" className="btn btn-brand btn-sm">{t.cta_nav}</a>
         </div>
@@ -540,7 +540,7 @@ function Footer({ t }) {
           <div className="foot-brand"><div className="brand"><Logo /><span>PlexAi</span></div><p>{t.foot_desc}</p></div>
           <div className="foot-cols">
             {t.foot_cols.map(([h, links]) => (
-              <div key={h}><span>{h}</span>{links.map(([u, l]) => <a key={l} href={u}>{l}</a>)}</div>
+              <div key={h}><span>{h}</span>{links.map(([u, l]) => <a key={l} href={hrefFix(u)}>{l}</a>)}</div>
             ))}
           </div>
         </div>
@@ -558,8 +558,9 @@ function initialTheme() {
   return 'light';
 }
 
-// Preview switch for the section after "Key features": ?section=score shows the score explainer instead of the deal checker.
-const variant = (() => { try { return new URLSearchParams(window.location.search).get('section') === 'score' ? 'score' : 'checker'; } catch (e) { return 'checker'; } })();
+const IS_CALC = typeof window !== 'undefined' && /^\/(calculator|calculateur)\/?$/.test(window.location.pathname);
+/** On the calculator page, in-page anchors that only exist on the homepage point back to it. */
+const hrefFix = (h) => (IS_CALC && h.startsWith('#') && !['#contact', '#essai', '#top'].includes(h) ? `/${h}` : h);
 
 export default function App() {
   const [lang, setLangState] = useState(initialLang);
@@ -576,18 +577,24 @@ export default function App() {
   };
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = t.title;
+    document.title = IS_CALC ? t.calc.page_title : t.title;
   }, [lang]);
   useSmoothScroll();
   useReveal(lang);
   return (
     <div className="page">
-      <Nav t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} variant={variant} />
+      <Nav t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} />
+      {IS_CALC ? (
+        <main className="calc-page">
+          <DealChecker t={t} lang={lang} />
+          <LeadForm t={t} />
+        </main>
+      ) : (
       <main>
         <Hero t={t} />
         <Compare t={t} />
         <KeyFeatures t={t} />
-        {variant === 'score' ? <ScoreExplainer t={t} /> : <DealChecker t={t} lang={lang} />}
+        <ScoreExplainer t={t} />
         <Steps t={t} lang={lang} />
         <Inside t={t} lang={lang} />
         <Quotes t={t} />
@@ -595,6 +602,7 @@ export default function App() {
         <Faq t={t} />
         <Final t={t} />
       </main>
+      )}
       <Footer t={t} />
     </div>
   );

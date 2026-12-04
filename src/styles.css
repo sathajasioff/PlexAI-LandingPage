@@ -873,3 +873,5 @@ a { color: var(--accent); }
   .se-row { padding: 12px; gap: 12px; }
   .se-what { font-size: 13px; }
 }
+.calc-page { padding-top: 40px; }
+.calc-page #essai { padding-top: 130px; }

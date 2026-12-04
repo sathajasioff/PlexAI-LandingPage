@@ -260,6 +260,10 @@
      [
       "#faq",
       "FAQ"
+     ],
+     [
+      "/calculator",
+      "Deal calculator"
      ]
     ]
    ],
@@ -571,7 +575,9 @@
    "example": "Sample values",
    "reset": "Reset",
    "cash": "Cash to close",
-   "yours": "Your numbers"
+   "yours": "Your numbers",
+   "page_link": "Calculator",
+   "page_title": "PlexAi — Free plex deal calculator"
   },
   "kf": {
    "kick": "Key features",
@@ -915,6 +921,10 @@
      [
       "#faq",
       "FAQ"
+     ],
+     [
+      "/calculator",
+      "Calculateur"
      ]
     ]
    ],
@@ -1226,7 +1236,9 @@
    "example": "Valeurs d’exemple",
    "reset": "Réinitialiser",
    "cash": "Comptant requis",
-   "yours": "Vos chiffres"
+   "yours": "Vos chiffres",
+   "page_link": "Calculateur",
+   "page_title": "PlexAi — Calculateur gratuit de rentabilité de plex"
   },
   "kf": {
    "kick": "Fonctionnalités clés",
