@@ -17,15 +17,13 @@ function initialLang() {
 const Arrow = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
-const Check = ({ c = '#A496FF' }) => (
+const Check = ({ c = '#5CC2F9' }) => (
   <svg className="ico" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3 3 7-7" fill="none" stroke={c} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 const Cross = () => (
   <svg className="ico" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8" fill="none" stroke="#6B7389" strokeWidth="1.8" strokeLinecap="round" /></svg>
 );
-const Logo = () => (
-  <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="#17152E" stroke="#A496FF" strokeOpacity="0.5" /><path d="M8 19V11l6-4 6 4v8" fill="none" stroke="#A496FF" strokeWidth="2" strokeLinejoin="round" /><circle cx="14" cy="15" r="2" fill="#5FE3C8" /></svg>
-);
+const Logo = () => <img src="/logo-96.png" alt="" width="22" height="29" className="logo-img" />;
 
 function Nav({ t, lang, setLang }) {
   const [scrolled, setScrolled] = useState(false);
@@ -142,7 +140,7 @@ function Compare({ t }) {
           </div>
           <div className="cmp-arrow" aria-hidden="true">
             <span /><span /><span />
-            <svg width="26" height="16" viewBox="0 0 26 16"><path d="M1 8h22M17 3l6 5-6 5" fill="none" stroke="#A496FF" strokeWidth="1.8" /></svg>
+            <svg width="26" height="16" viewBox="0 0 26 16"><path d="M1 8h22M17 3l6 5-6 5" fill="none" stroke="#5CC2F9" strokeWidth="1.8" /></svg>
           </div>
           <div className="cmp-card cmp-ai reveal" style={{ transitionDelay: '150ms' }}>
             <div className="cmp-ai-head">
@@ -157,7 +155,7 @@ function Compare({ t }) {
               ))}
             </div>
             <div className="cmp-foot accent-f">
-              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1.5L3.5 9H8l-1 5.5L12.5 7H8z" fill="#A496FF" /></svg>
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1.5L3.5 9H8l-1 5.5L12.5 7H8z" fill="#5CC2F9" /></svg>
               {t.ai_foot}
             </div>
           </div>
@@ -262,9 +260,9 @@ function Diagram({ t }) {
           <p className="sub reveal">{t.dia_sub}</p>
           <div className="dia-row">
             <div className="dia-box reveal"><div className="dia-k">{t.dia1[0]}</div><div className="h dia-v">{t.dia1[1]}</div></div>
-            <div className="dia-arrow" aria-hidden="true"><span /><span /><span /><svg width="26" height="16" viewBox="0 0 26 16"><path d="M1 8h22M17 3l6 5-6 5" fill="none" stroke="#A496FF" strokeWidth="1.8" /></svg></div>
+            <div className="dia-arrow" aria-hidden="true"><span /><span /><span /><svg width="26" height="16" viewBox="0 0 26 16"><path d="M1 8h22M17 3l6 5-6 5" fill="none" stroke="#5CC2F9" strokeWidth="1.8" /></svg></div>
             <div className="dia-box blue reveal" style={{ transitionDelay: '150ms' }}><div className="dia-k">{t.dia2[0]}</div><div className="h dia-v">{t.dia2[1]}</div></div>
-            <div className="dia-arrow" aria-hidden="true"><span /><span /><span /><svg width="26" height="16" viewBox="0 0 26 16"><path d="M1 8h22M17 3l6 5-6 5" fill="none" stroke="#A496FF" strokeWidth="1.8" /></svg></div>
+            <div className="dia-arrow" aria-hidden="true"><span /><span /><span /><svg width="26" height="16" viewBox="0 0 26 16"><path d="M1 8h22M17 3l6 5-6 5" fill="none" stroke="#5CC2F9" strokeWidth="1.8" /></svg></div>
             <div className="dia-box mint reveal" style={{ transitionDelay: '300ms' }}><div className="dia-k">{t.dia3[0]}</div><div className="h dia-v">{t.dia3[1]}</div></div>
           </div>
           <p className="note">{t.dia_note}</p>
