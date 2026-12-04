@@ -217,7 +217,8 @@ function Steps({ t, lang }) {
         </div>
         <div className="steps2" onMouseLeave={() => setPaused(false)}>
           {t.steps.map((s, i) => (
-            <article key={s[0]} className={`step2 reveal ${i === active ? 'is-on' : ''}`} style={{ transitionDelay: `${i * 90}ms` }} onMouseEnter={() => { setActive(i); setPaused(true); }}>
+            <div className="reveal step2-wrap" key={s[0]} style={{ transitionDelay: `${i * 90}ms` }}>
+            <article className={`step2 ${i === active ? 'is-on' : ''}`} onMouseEnter={() => { setActive(i); setPaused(true); }}>
               <div className="step2-head">
                 <span className="step2-n">{String(i + 1).padStart(2, '0')}</span>
                 <span className="step2-tab">{s[0]}</span>
@@ -227,6 +228,7 @@ function Steps({ t, lang }) {
               <p className="step2-body">{s[2]}</p>
               <div className="step2-shot"><img src={img(lang, STEP_SHOTS[i])} alt={s[1]} loading="lazy" /></div>
             </article>
+            </div>
           ))}
         </div>
       </div>

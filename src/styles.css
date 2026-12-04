@@ -704,3 +704,6 @@ a { color: var(--accent); }
 .statc-card > span { display: block; font-size: 11.5px; color: var(--dim); }
 .statc-card span span { font-size: inherit; color: inherit; display: inline; }
 @media (max-width: 760px) { .zmap-card.sm { display: none; } .zmap-sat { width: 72%; } .zmap-card.float-a { width: 56%; top: 4%; } }
+
+.step2-wrap { display: flex; }
+.step2-wrap > .step2 { flex: 1; }
