@@ -462,7 +462,27 @@
    ],
    "ph_total": "Total drop",
    "ph_totalv": "−$49,100",
-   "stats_t": "The market, live"
+   "stats_t": "The market, live",
+   "kicks": [
+    "Development potential",
+    "Zoning",
+    "Financing",
+    "Price history",
+    "Live analysis",
+    "Market coverage"
+   ],
+   "stats_body": "Every listing on the Quebec market, scored and watched around the clock.",
+   "live_items": [
+    "Comparable listings located",
+    "Market rent benchmarked",
+    "Welcome tax computed",
+    "Cash-on-cash · DSCR · break-even",
+    "Risk & verdict"
+   ],
+   "live_t": "Finding comparable listings",
+   "drop_t": "Price drop detected",
+   "drop_v": "−$25,100",
+   "pay_t": "Payment / month"
   },
   "hv": {
    "q": "Triplex in Rosemont under $900k, 5%+ cap",
@@ -982,7 +1002,27 @@
    ],
    "ph_total": "Baisse totale",
    "ph_totalv": "−49 100 $",
-   "stats_t": "Le marché, en direct"
+   "stats_t": "Le marché, en direct",
+   "kicks": [
+    "Potentiel de développement",
+    "Zonage",
+    "Financement",
+    "Historique des prix",
+    "Analyse en direct",
+    "Couverture du marché"
+   ],
+   "stats_body": "Chaque inscription du marché québécois, notée et surveillée en tout temps.",
+   "live_items": [
+    "Inscriptions comparables trouvées",
+    "Loyer du marché évalué",
+    "Taxe de bienvenue calculée",
+    "Rendement · RCD · seuil de rentabilité",
+    "Risque et verdict"
+   ],
+   "live_t": "Recherche de comparables",
+   "drop_t": "Baisse de prix détectée",
+   "drop_v": "−25 100 $",
+   "pay_t": "Paiement / mois"
   },
   "hv": {
    "q": "Triplex à Rosemont sous 900 k$, cap 5 %+",

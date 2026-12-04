@@ -565,3 +565,142 @@ a { color: var(--accent); }
   .step.is-on { transform: none; }
   .lead-form { padding: 14px 12px 4px; }
 }
+
+/* =====================================================================
+   How it works — 2×2 step cards with medium, focused screenshots
+   ===================================================================== */
+.steps2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+.step2 { display: flex; flex-direction: column; padding: 26px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-sm); transition: opacity 1s var(--ease), transform 0.6s var(--ease), border-color 0.4s, box-shadow 0.4s; }
+.step2.is-on { border-color: var(--accent-line); box-shadow: var(--shadow-lg); }
+.step2-head { display: flex; align-items: center; gap: 12px; }
+.step2-n { width: 30px; height: 30px; flex: none; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--dim); background: var(--bg-2); border: 1px solid var(--line); transition: all 0.4s var(--ease); }
+.step2.is-on .step2-n { color: #fff; background: var(--grad); border-color: transparent; box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.7); }
+.step2-tab { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.step2-bar { flex: 1; height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.step2-bar i { display: block; height: 100%; width: 0; background: var(--grad); }
+.step2-bar i.run { animation: barfill 4.2s linear forwards; }
+.step2-bar i.full { width: 100%; }
+@keyframes barfill { to { width: 100%; } }
+.step2-title { font-size: 21px; line-height: 1.2; font-weight: 600; letter-spacing: -0.025em; margin: 16px 0 0; }
+.step2-body { font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 8px 0 20px; max-width: 520px; }
+.step2-shot { margin-top: auto; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-2); background: var(--screen-bg); box-shadow: 0 1px 2px rgba(11, 22, 51, 0.04), 0 16px 36px -18px rgba(11, 22, 51, 0.3); transition: transform 0.6s var(--ease); }
+.step2.is-on .step2-shot { transform: translateY(-3px); }
+.step2-shot img { width: 100%; height: auto; }
+
+/* =====================================================================
+   Inside PlexAi — canvas grid (NeurFlo style)
+   ===================================================================== */
+.cv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 22px; margin-top: 52px; }
+.cv-item { display: flex; flex-direction: column; }
+.cv { position: relative; overflow: hidden; aspect-ratio: 4 / 2.7; border-radius: 18px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.cv-glow { position: absolute; left: 50%; top: 50%; width: 70%; height: 80%; transform: translate(-50%, -50%); background: radial-gradient(ellipse at center, var(--glow-2), transparent 70%); filter: blur(20px); animation: breathe2 7s ease-in-out infinite; }
+.cv-inner { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 28px; }
+.cv-cap { text-align: center; padding: 22px 16px 0; }
+.cv-k { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+.cv-title { font-size: 21px; font-weight: 500; letter-spacing: -0.025em; margin: 8px 0 0; }
+.cv-body { font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 8px auto 0; max-width: 440px; }
+.mini-k { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.float-a { animation: floatA 6s ease-in-out infinite; }
+.float-b { animation: floatA 7s ease-in-out -3s infinite; }
+@keyframes floatA { 50% { transform: translateY(-7px); } }
+.cv .card-ui, .node, .zmap-card, .calc-card, .calc-pill, .phc-card, .toast, .livec-card, .statc-card { background: var(--card); border: 1px solid var(--line-2); border-radius: 12px; box-shadow: 0 1px 2px rgba(11, 22, 51, 0.05), 0 12px 30px -14px rgba(11, 22, 51, 0.25); }
+
+/* 1 · workflow nodes */
+.flowmap { position: relative; width: 100%; max-width: 420px; }
+.flow-curves { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+.flow-curves path { fill: none; stroke: var(--accent-line); stroke-width: 1.5; stroke-dasharray: 4 4; animation: dash 1.2s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -16; } }
+.fm-row { position: relative; display: flex; justify-content: space-between; gap: 16px; }
+.fm-row.single { justify-content: center; margin-top: 46px; }
+.node { width: 46%; max-width: 190px; overflow: hidden; }
+.fm-row.single .node { width: 50%; }
+.node-top { display: flex; align-items: center; gap: 6px; padding: 7px 10px; font-size: 11.5px; font-weight: 600; color: var(--accent); border-bottom: 1px solid var(--line); background: var(--accent-soft); }
+.node-ico { display: flex; }
+.node-x { margin-left: auto; width: 8px; height: 8px; border-radius: 2px; background: var(--line-2); }
+.node-body { padding: 9px 10px 10px; }
+.node-body b { display: block; font-size: 13px; color: var(--ink); }
+.node-body span { display: block; font-size: 11.5px; color: var(--dim); margin-top: 2px; }
+.node-pos .node-top { color: var(--pos); background: var(--pos-soft); }
+.node-pos .node-body b { color: var(--pos); }
+
+/* 2 · zoning */
+.zmap { position: relative; width: 100%; max-width: 440px; height: 100%; display: flex; align-items: center; justify-content: center; }
+.zmap-sat { position: relative; width: 66%; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; border: 3px solid var(--card); box-shadow: 0 16px 40px -16px rgba(11, 22, 51, 0.45); }
+.zmap-sat img { width: 100%; height: 100%; object-fit: cover; }
+.zmap-card { position: absolute; padding: 10px 12px; }
+.zmap-card.float-a { right: 0; top: 8%; width: 52%; }
+.zmap-card.sm { left: 0; bottom: 6%; width: 46%; }
+.zmap .zp-cities { margin-top: 8px; }
+.zmap .zp-cities span { font-size: 11px; padding: 3px 8px; }
+.zmap .zp-row { font-size: 12px; padding: 5px 0; }
+
+/* 3 · financing */
+.calc { position: relative; width: 100%; max-width: 360px; }
+.calc-card { padding: 8px 14px 14px; }
+.calc-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.calc-row b { font-size: 12px; font-weight: 500; color: var(--ink); padding: 4px 8px; border-radius: 7px; border: 1px solid var(--line-2); background: var(--bg-2); }
+.calc-slider { position: relative; height: 4px; border-radius: 4px; background: var(--line); margin-top: 14px; }
+.calc-slider i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--grad); animation: finbar 4s var(--ease) infinite alternate; }
+.calc-slider i::after { content: ''; position: absolute; right: -7px; top: -5px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--b1); }
+.calc-pill { position: absolute; right: -22px; bottom: -26px; padding: 10px 14px; border-color: var(--pos-line); }
+.calc-pill span { display: block; font-size: 11px; color: var(--dim); }
+.calc-pill b { display: block; font-family: var(--head); font-size: 24px; font-weight: 600; letter-spacing: -0.03em; color: var(--pos); }
+
+/* 4 · price history */
+.phc { position: relative; width: 100%; max-width: 380px; }
+.phc-card { padding: 12px 14px; }
+.phc-top { display: flex; justify-content: space-between; }
+.phc-chart { width: 100%; height: 90px; display: block; margin-top: 8px; overflow: visible; }
+.phc-dates { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--dim); margin-top: 6px; }
+.cv-item.is-in .ph-draw { clip-path: inset(0 0 0 0); }
+.toast { position: absolute; left: -18px; bottom: -30px; display: flex; align-items: center; gap: 10px; padding: 9px 13px; }
+.toast-ico { width: 26px; height: 26px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--pos); background: var(--pos-soft); transform: scaleY(-1); }
+.toast span { display: block; font-size: 11px; color: var(--dim); }
+.toast b { display: block; font-size: 15px; font-weight: 600; }
+
+/* 5 · live analysis */
+.livec { width: 100%; max-width: 330px; }
+.livec-card { padding: 14px; }
+.livec-t { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent-soft); border-top-color: var(--b1); animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.livec-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 12.5px; color: var(--dim); animation: rowIn 4s var(--ease) infinite; }
+.livec-row.done, .livec-row.now { color: var(--ink); }
+.livec-dot { width: 16px; height: 16px; flex: none; border-radius: 5px; border: 1.5px solid var(--line-2); display: flex; align-items: center; justify-content: center; color: #fff; }
+.livec-row.done .livec-dot { background: var(--b1); border-color: var(--b1); }
+.livec-row.now .livec-dot { border-color: var(--b1); box-shadow: 0 0 0 3px var(--accent-soft); }
+.livec-bar { height: 4px; border-radius: 4px; background: var(--line); margin-top: 10px; overflow: hidden; }
+.livec-bar i { display: block; height: 100%; background: var(--grad); animation: finbar 3s var(--ease) infinite alternate; }
+
+/* 6 · market coverage */
+.statc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 360px; }
+.statc-card { padding: 12px 14px; }
+
+.statc-card b { display: block; margin-top: 4px; font-size: 24px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+
+/* =====================================================================
+   Lead form — transparent
+   ===================================================================== */
+.lead-form { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+.lead-form-k { color: var(--dim); margin-left: 2px; }
+
+@media (max-width: 900px) {
+  .steps2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .cv-grid { grid-template-columns: 1fr; gap: 32px; }
+  .cv { aspect-ratio: 4 / 3; }
+  .cv-inner { padding: 20px; }
+  .calc-pill { right: -6px; }
+  .toast { left: -4px; }
+}
+@media (max-width: 420px) {
+  .hide-xs { display: none; }
+  .fm-row { justify-content: center; }
+  .node { width: 70%; }
+  .flow-curves { display: none; }
+  .fm-row.single { margin-top: 14px; }
+}
+.statc-card > span { display: block; font-size: 11.5px; color: var(--dim); }
+.statc-card span span { font-size: inherit; color: inherit; display: inline; }
+@media (max-width: 760px) { .zmap-card.sm { display: none; } .zmap-sat { width: 72%; } .zmap-card.float-a { width: 56%; top: 4%; } }

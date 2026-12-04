@@ -196,49 +196,15 @@ function Compare({ t }) {
   );
 }
 
-/* ---------------------------------------------- How it works: 4 step cards */
-function StepViz({ i, hv }) {
-  if (i === 0) return (
-    <div className="sv sv-search">
-      <div className="sv-input"><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M12.5 12.5L16 16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg><span>{hv.q}</span><i className="caret" /></div>
-      <div className="sv-go">{hv.go} <Arrow /></div>
-    </div>
-  );
-  if (i === 1) return (
-    <div className="sv sv-score">
-      <div className="sv-ring">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" className="rb" /><circle cx="32" cy="32" r="27" className="rf" /></svg>
-        <b className="h">95</b>
-      </div>
-      <div className="sv-verdict">{hv.verdict}</div>
-      <div className="sv-metrics">{hv.score.map(([k, v]) => <div key={k}><span>{k}</span><b className="mint">{v}</b></div>)}</div>
-    </div>
-  );
-  if (i === 2) return (
-    <div className="sv sv-deep">
-      {hv.deep.map(([k, v], n) => <div className="sv-line" key={k}><span>{k}</span><b className={n < 2 ? 'mint' : ''}>{v}</b></div>)}
-      <div className="sv-pdf"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5L8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>{hv.pdf}</div>
-    </div>
-  );
-  return (
-    <div className="sv sv-alert">
-      <div className="sv-alert-head"><span className="sv-bell"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a4 4 0 0 0-4 4v2.5L2.5 11h11L12 8.5V6a4 4 0 0 0-4-4zM6.5 13a1.5 1.5 0 0 0 3 0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg></span><div><b>{hv.alert_t}</b><span>{hv.alert_m}</span></div><i className="sv-toggle" /></div>
-      {hv.alerts.map(([a, c, p, tag], n) => (
-        <div className="sv-alert-row" key={a} style={{ animationDelay: `${n * 0.25}s` }}>
-          <div><b>{a}</b><span>{c}</span></div>
-          <div className="r"><b>{p}</b><em className={n === 0 ? 'drop' : ''}>{tag}</em></div>
-        </div>
-      ))}
-    </div>
-  );
-}
+/* ---------------------------------------------- How it works: 4 step cards with real screens */
+const STEP_SHOTS = ['s-search', 's-score', 's-deep', 's-alerts'];
 
-function Steps({ t }) {
+function Steps({ t, lang }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
     if (paused || prefersReducedMotion()) return;
-    const id = setTimeout(() => setActive((a) => (a + 1) % 4), 3800);
+    const id = setTimeout(() => setActive((a) => (a + 1) % 4), 4200);
     return () => clearTimeout(id);
   }, [active, paused]);
   return (
@@ -249,15 +215,17 @@ function Steps({ t }) {
           <SplitText className="h h2" text={t.how_h} />
           <p className="sub reveal">{t.how_sub}</p>
         </div>
-        <div className="steps reveal" onMouseLeave={() => setPaused(false)}>
-          <div className="rail" aria-hidden="true"><i style={{ width: `${(active / 3) * 100}%` }} /></div>
+        <div className="steps2" onMouseLeave={() => setPaused(false)}>
           {t.steps.map((s, i) => (
-            <article key={s[0]} className={`step ${i === active ? 'is-on' : ''} ${i < active ? 'is-done' : ''}`} onMouseEnter={() => { setActive(i); setPaused(true); }}>
-              <div className="step-node" aria-hidden="true"><span>{i + 1}</span></div>
-              <div className="step-tab">{s[0]}</div>
-              <h3 className="h step-title">{s[1]}</h3>
-              <p className="step-body">{s[2]}</p>
-              <StepViz i={i} hv={t.hv} />
+            <article key={s[0]} className={`step2 reveal ${i === active ? 'is-on' : ''}`} style={{ transitionDelay: `${i * 90}ms` }} onMouseEnter={() => { setActive(i); setPaused(true); }}>
+              <div className="step2-head">
+                <span className="step2-n">{String(i + 1).padStart(2, '0')}</span>
+                <span className="step2-tab">{s[0]}</span>
+                <span className="step2-bar" aria-hidden="true"><i key={`${active}-${paused}`} className={i === active && !paused ? 'run' : i === active ? 'full' : ''} /></span>
+              </div>
+              <h3 className="h step2-title">{s[1]}</h3>
+              <p className="step2-body">{s[2]}</p>
+              <div className="step2-shot"><img src={img(lang, STEP_SHOTS[i])} alt={s[1]} loading="lazy" /></div>
             </article>
           ))}
         </div>
@@ -266,81 +234,39 @@ function Steps({ t }) {
   );
 }
 
-/* ---------------------------------------------------- Bento grid */
-function ZoningViz({ v, lang }) {
+/* ---------------------------------------------------- Inside PlexAi: canvas grid */
+function Node({ icon, k, title, sub, cls = '' }) {
   return (
-    <div className="viz viz-zoning">
-      <div className="sat">
-        <img src={`/images/${lang}/satellite.jpg`} alt="" loading="lazy" />
-        <span className="sat-pin" />
-        <span className="sat-k mono">{v.sat}</span>
-      </div>
-      <div className="zone-panel">
-        <div className="zp-k mono">{v.zone_t}</div>
-        <div className="zp-s">{v.zone_s}</div>
-        <div className="zp-cities">{v.zone_l.map((c) => <span key={c}>{c}</span>)}</div>
-        <div className="zp-k mono" style={{ marginTop: 16 }}>{v.allin}</div>
-        {v.allin_rows.map(([k, val]) => <div className="zp-row" key={k}><span>{k}</span><b>{val}</b></div>)}
+    <div className={`node ${cls}`}>
+      <div className="node-top"><span className="node-ico">{icon}</span><span>{k}</span><i className="node-x" /></div>
+      <div className="node-body"><b>{title}</b><span>{sub}</span></div>
+    </div>
+  );
+}
+const Ico = {
+  home: <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5L8 3l5.5 4.5V13h-11z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /></svg>,
+  doc: <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h5l3 3v9H4z M9 2v3h3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>,
+  up: <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11l4-4 3 3 5-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>,
+  check: <svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>,
+};
+
+function Canvas({ children, kick, title, body, delay = 0 }) {
+  return (
+    <div className="cv-item reveal" style={{ transitionDelay: `${delay}ms` }}>
+      <div className="cv"><div className="cv-glow" aria-hidden="true" /><div className="cv-inner">{children}</div></div>
+      <div className="cv-cap">
+        <div className="cv-k">{kick}</div>
+        <h3 className="h cv-title">{title}</h3>
+        <p className="cv-body">{body}</p>
       </div>
     </div>
   );
 }
 
-function FinViz({ v }) {
-  return (
-    <div className="viz viz-fin">
-      {v.fin_rows.map(([k, val], i) => (
-        <div className="fin-row" key={k} style={{ transitionDelay: `${i * 90}ms` }}>
-          <span>{k}</span><b className="mono">{val}</b>
-        </div>
-      ))}
-      <div className="fin-bar"><i /></div>
-      <div className="fin-out">
-        <div><span>{v.fin_pay}</span><b>{v.fin_payv}</b></div>
-        <div className="sm"><span>{v.fin_cash}</span><b>{v.fin_cashv}</b></div>
-      </div>
-    </div>
-  );
-}
-
-function PriceViz({ v }) {
-  // step chart: 249k → 225k → 199.9k
-  const H = 120;
-  const y = (p) => 12 + ((260000 - p) / 80000) * (H - 24);
-  const pts = [[0, 249000], [56, 225000], [100, 199900]];
-  const path = `M0,${y(249000)} H56 V${y(225000)} H98 V${y(199900)}`;
-  return (
-    <div className="viz viz-price">
-      <svg viewBox={`0 0 100 ${H}`} preserveAspectRatio="none" className="ph-chart" aria-hidden="true">
-        <g className="ph-draw">
-        <defs><linearGradient id="phg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#37B9F7" stopOpacity="0.28" /><stop offset="1" stopColor="#37B9F7" stopOpacity="0" /></linearGradient></defs>
-        <path d={`${path} V${H} H0 Z`} fill="url(#phg)" className="ph-area" />
-        <path d={path} fill="none" stroke="#37B9F7" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
-        </g>
-      </svg>
-      <div className="ph-points">
-        {v.ph_points.map(([d, p, note], i) => (
-          <div className="ph-pt" key={d} style={{ transitionDelay: `${400 + i * 150}ms` }}>
-            <span className="mono">{d}</span><b>{p}</b><em className={i ? 'mint' : ''}>{note}</em>
-          </div>
-        ))}
-        <div className="ph-pt total"><span className="mono">{v.ph_total}</span><b className="mint">{v.ph_totalv}</b></div>
-      </div>
-    </div>
-  );
-}
-
-function Bento({ t, lang }) {
-  const nums = ['336', t.lang === 'en' ? '1,081' : '1 081', '0–100', '24/7'];
-  const [fin, price, zoning, live] = t.feats;
+function Inside({ t, lang }) {
   const v = t.viz;
-  const Head = ({ f, edge }) => (
-    <div className="bento-copy">
-      {f[4] ? <span className="tag">{edge}</span> : null}
-      <h3 className="h">{f[0]}</h3>
-      <p>{f[1]}</p>
-    </div>
-  );
+  const [fin, price, zoning, live] = t.feats;
+  const nums = ['336', t.lang === 'en' ? '1,081' : '1 081', '0–100', '24/7'];
   return (
     <section id="produit" className="sec">
       <div className="wrap">
@@ -348,31 +274,87 @@ function Bento({ t, lang }) {
           <div className="kick reveal">{t.prod_eyebrow}</div>
           <SplitText className="h h2" text={t.bento_h_a} accent={t.bento_h_b} />
         </div>
-        <div className="bento">
-          <article className="bento-card reveal span2"><Head f={zoning} edge={t.edge} /><ZoningViz v={v} lang={lang} /></article>
-          <article className="bento-card reveal">
-            <Head f={live} edge={t.edge} />
-            <div className="viz viz-live"><img src={img(lang, 'live')} alt={live[0]} loading="lazy" /></div>
-          </article>
-          <article className="bento-card reveal"><Head f={fin} edge={t.edge} /><FinViz v={v} /></article>
-          <article className="bento-card reveal span2"><Head f={price} edge={t.edge} /><PriceViz v={v} /></article>
-          <article className="bento-card reveal span2 b-flow">
-            <h3 className="h">{t.dia_h_a} <span className="grad">{t.dia_h_b}</span></h3>
-            <p className="flow-sub">{t.dia_sub}</p>
-            <div className="flow">
-              <div className="flow-step"><span>{t.dia1[0]}</span><b>{t.dia1[1]}</b></div>
-              <i className="flow-line" />
-              <div className="flow-step mid"><span>{t.dia2[0]}</span><b>{t.dia2[1]}</b></div>
-              <i className="flow-line" />
-              <div className="flow-step end"><span>{t.dia3[0]}</span><b>{t.dia3[1]}</b></div>
+        <div className="cv-grid">
+          {/* 1 — workflow-style flow */}
+          <Canvas kick={v.kicks[0]} title={`${t.dia_h_a} ${t.dia_h_b}`} body={t.dia_sub}>
+            <div className="flowmap">
+              <svg className="flow-curves" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M70 58 C 70 110, 200 70, 200 112" /><path d="M330 58 C 330 110, 200 70, 200 112" />
+              </svg>
+              <div className="fm-row">
+                <Node icon={Ico.home} k={t.dia1[0]} title={t.dia1[1]} sub="Saguenay · Duplex" />
+                <Node icon={Ico.doc} k={t.dia2[0]} title={t.dia2[1]} sub={t.lang === 'en' ? 'Official bylaw' : 'Règlement officiel'} cls="hide-xs" />
+              </div>
+              <div className="fm-row single"><Node icon={Ico.up} k={t.dia3[0]} title={t.dia3[1]} sub={t.lang === 'en' ? 'Confirm with the city' : 'À confirmer avec la ville'} cls="node-pos" /></div>
             </div>
-          </article>
-          <article className="bento-card reveal b-stats">
-            <div className="stats-k mono"><span className="pulse" />{v.stats_t}</div>
-            <div className="stats-grid">
-              {nums.map((n, i) => <div key={i}><b className="h"><CountUp value={n} /></b><span>{t.stats_l[i]}</span></div>)}
+          </Canvas>
+
+          {/* 2 — zoning */}
+          <Canvas kick={v.kicks[1]} title={zoning[0]} body={zoning[1]} delay={100}>
+            <div className="zmap">
+              <div className="zmap-sat"><img src={`/images/${lang}/satellite.jpg`} alt="" loading="lazy" /><span className="sat-pin" /></div>
+              <div className="zmap-card float-a">
+                <div className="mini-k">{v.zone_t}</div>
+                <div className="zp-cities">{v.zone_l.map((c) => <span key={c}>{c}</span>)}</div>
+              </div>
+              <div className="zmap-card sm float-b">
+                <div className="mini-k">{v.allin}</div>
+                {v.allin_rows.slice(0, 2).map(([k, val]) => <div className="zp-row" key={k}><span>{k}</span><b>{val}</b></div>)}
+              </div>
             </div>
-          </article>
+          </Canvas>
+
+          {/* 3 — financing */}
+          <Canvas kick={v.kicks[2]} title={fin[0]} body={fin[1]}>
+            <div className="calc">
+              <div className="calc-card">
+                {v.fin_rows.slice(0, 3).map(([k, val]) => <div className="calc-row" key={k}><span>{k}</span><b className="mono">{val}</b></div>)}
+                <div className="calc-slider"><i /></div>
+              </div>
+              <div className="calc-pill float-a"><span>{v.pay_t}</span><b>{v.fin_payv}</b></div>
+            </div>
+          </Canvas>
+
+          {/* 4 — price history */}
+          <Canvas kick={v.kicks[3]} title={price[0]} body={price[1]} delay={100}>
+            <div className="phc">
+              <div className="phc-card">
+                <div className="phc-top"><span className="mini-k">{v.ph_points[0][1]}</span><span className="mini-k">→ {v.ph_points[2][1]}</span></div>
+                <svg viewBox="0 0 100 50" preserveAspectRatio="none" className="phc-chart" aria-hidden="true">
+                  <defs><linearGradient id="phg2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#2C9BF0" stopOpacity="0.25" /><stop offset="1" stopColor="#2C9BF0" stopOpacity="0" /></linearGradient></defs>
+                  <g className="ph-draw"><path d="M0,10 H56 V24 H98 V40 V50 H0 Z" fill="url(#phg2)" /><path d="M0,10 H56 V24 H98 V40" fill="none" stroke="#2C9BF0" strokeWidth="1.6" vectorEffect="non-scaling-stroke" /></g>
+                </svg>
+                <div className="phc-dates mono"><span>{v.ph_points[0][0]}</span><span>{v.ph_points[1][0]}</span><span>{v.ph_points[2][0]}</span></div>
+              </div>
+              <div className="toast float-b"><span className="toast-ico">{Ico.up}</span><div><span>{v.drop_t}</span><b className="mint">{v.drop_v}</b></div></div>
+            </div>
+          </Canvas>
+
+          {/* 5 — live analysis */}
+          <Canvas kick={v.kicks[4]} title={live[0]} body={live[1]}>
+            <div className="livec">
+              <div className="livec-card">
+                <div className="livec-t"><span className="spin" />{v.live_t}</div>
+                {v.live_items.map((x, i) => (
+                  <div className={`livec-row ${i < 3 ? 'done' : i === 3 ? 'now' : ''}`} key={x} style={{ animationDelay: `${i * 0.5}s` }}>
+                    <span className="livec-dot">{i < 3 ? Ico.check : null}</span>{x}
+                  </div>
+                ))}
+                <div className="livec-bar"><i /></div>
+              </div>
+            </div>
+          </Canvas>
+
+          {/* 6 — market coverage */}
+          <Canvas kick={v.kicks[5]} title={v.stats_t} body={v.stats_body} delay={100}>
+            <div className="statc">
+              {nums.map((n, i) => (
+                <div className={`statc-card ${i % 2 ? 'float-b' : 'float-a'}`} key={i}>
+                  <span>{t.stats_l[i]}</span><b className="h"><CountUp value={n} /></b>
+                </div>
+              ))}
+            </div>
+          </Canvas>
         </div>
       </div>
     </section>
@@ -554,8 +536,8 @@ export default function App() {
       <main>
         <Hero t={t} />
         <Compare t={t} />
-        <Steps t={t} />
-        <Bento t={t} lang={lang} />
+        <Steps t={t} lang={lang} />
+        <Inside t={t} lang={lang} />
         <Quotes t={t} />
         <LeadForm t={t} />
         <Faq t={t} />
