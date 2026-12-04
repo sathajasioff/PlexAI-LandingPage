@@ -329,8 +329,8 @@ function Inside({ t, lang }) {
                 <path d="M70 58 C 70 110, 200 70, 200 112" /><path d="M330 58 C 330 110, 200 70, 200 112" />
               </svg>
               <div className="fm-row">
-                <Node icon={Ico.home} k={t.dia1[0]} title={t.dia1[1]} sub="Saguenay · Duplex" />
-                <Node icon={Ico.doc} k={t.dia2[0]} title={t.dia2[1]} sub={t.lang === 'en' ? 'Official bylaw' : 'Règlement officiel'} cls="hide-xs" />
+                <Node icon={Ico.home} k={t.dia1[0]} title={t.dia1[1]} sub={t.lang === 'en' ? 'Duplex · 2 units' : 'Duplex · 2 logements'} />
+                <Node icon={Ico.doc} k={t.dia2[0]} title={t.dia2[1]} sub={t.lang === 'en' ? 'Official bylaw' : 'Règlement officiel'} />
               </div>
               <div className="fm-row single"><Node icon={Ico.up} k={t.dia3[0]} title={t.dia3[1]} sub={t.lang === 'en' ? 'Confirm with the city' : 'À confirmer avec la ville'} cls="node-pos" /></div>
             </div>

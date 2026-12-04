@@ -908,3 +908,49 @@ a { color: var(--accent); }
   .pr-grid { grid-template-columns: 1fr; gap: 28px; }
   .pr-card { padding: 26px 22px; }
 }
+
+/* =====================================================================
+   Mobile polish — Inside PlexAi canvases, steps
+   ===================================================================== */
+.zmap-card { z-index: 2; }
+.node-top { border-radius: 11px 11px 0 0; }
+@media (max-width: 760px) {
+  /* canvases size to their content instead of a fixed ratio */
+  .cv { aspect-ratio: auto; }
+  .cv-inner { position: relative; inset: auto; padding: 26px 18px; }
+  .cv-cap { padding-top: 18px; }
+  .cv-title { font-size: 19px; }
+
+  /* 1 · flow: three boxes stacked with dashed connectors */
+  .flowmap { display: flex; flex-direction: column; align-items: center; gap: 26px; max-width: 300px; }
+  .flow-curves { display: none; }
+  .fm-row, .fm-row.single { display: contents; margin: 0; }
+  .node, .fm-row.single .node { position: relative; width: 100%; max-width: 280px; overflow: visible; }
+  .node:not(:last-child)::after { content: ''; position: absolute; left: 50%; bottom: -26px; height: 26px; border-left: 2px dashed var(--accent-line); animation: dashv 1.2s linear infinite; }
+  @keyframes dashv { to { border-color: var(--b1); } }
+
+  /* 2 · zoning: photo full width, card below overlapping slightly */
+  .zmap { flex-direction: column; height: auto; }
+  .zmap-sat { width: 100%; aspect-ratio: 16 / 10; }
+  .zmap-card.float-a { position: relative; right: auto; top: auto; width: 92%; margin: -34px auto 0; animation: none; }
+  .zmap-card.sm { display: none; }
+
+  /* 3 · financing: payment pill sits under the card */
+  .calc-pill { position: relative; right: auto; bottom: auto; width: fit-content; margin: -16px 12px 0 auto; animation: none; }
+
+  /* 4 · price history: alert sits under the chart */
+  .toast { position: relative; left: auto; bottom: auto; width: fit-content; margin: -14px 0 0 12px; animation: none; }
+
+  /* how it works: bigger screenshots */
+  .step2 { padding: 20px; }
+  .step2-shot { margin: 0 -8px -8px; }
+}
+@media (max-width: 420px) {
+  .hide-xs { display: block; }
+  .node { width: 100%; }
+}
+@media (max-width: 760px) {
+  .step2-shot { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .step2-shot::-webkit-scrollbar { display: none; }
+  .step2-shot img { width: 165%; max-width: none; }
+}
