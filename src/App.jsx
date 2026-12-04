@@ -166,27 +166,34 @@ function Compare({ t }) {
   );
 }
 
-function Devices({ t, lang }) {
+const HOTSPOTS = [25, 46, 67, 88];
+
+function Showcase({ t, lang }) {
   const ref = useScrollTilt();
   return (
-    <section id="produit" className="devices-sec">
+    <section id="produit" className="showcase-sec">
       <div className="wrap">
-        <div className="devices" ref={ref}>
-          <div className="devices-glow" aria-hidden="true" />
-          <div className="laptop">
-            <div className="laptop-screen">
-              <div className="cam" />
-              <div className="screen"><img src={img(lang, 'laptop')} alt={t.shotlabel} loading="eager" /></div>
+        <div className="showcase-head">
+          <div className="eyebrow"><span className="line" />{t.prod_eyebrow}</div>
+          <SplitText className="h h2 left" text={t.prod_h_a} accent={t.prod_h_b} />
+          <p className="sub left reveal">{t.prod_sub}</p>
+        </div>
+        <div className="showcase reveal" ref={ref}>
+          <div className="showcase-glow" aria-hidden="true" />
+          <div className="showcase-frame">
+            <div className="showcase-img">
+              <img src={img(lang, 'deep')} alt={t.shotlabel} loading="lazy" />
+              {HOTSPOTS.map((x, i) => (
+                <div className="callout" key={i} style={{ left: `${x}%`, '--d': `${300 + i * 160}ms` }}>
+                  <div className="callout-box"><span>{t.callouts[i][0]}</span><b>{t.callouts[i][1]}</b></div>
+                  <i className="callout-line" />
+                  <i className="callout-dot" />
+                </div>
+              ))}
             </div>
-            <div className="laptop-base"><div className="notch" /></div>
           </div>
-          <div className="phone">
-            <div className="phone-body">
-              <div className="phone-screen">
-                <div className="island" />
-                <img src={img(lang, 'phone')} alt={t.ai_title} />
-              </div>
-            </div>
+          <div className="callout-list">
+            {t.callouts.map(([k, v]) => <div key={k}><span>{k}</span><b>{v}</b></div>)}
           </div>
         </div>
         <p className="caption center">{t.shotlabel}</p>
@@ -447,7 +454,7 @@ export default function App() {
       <main>
         <Hero t={t} />
         <Compare t={t} />
-        <Devices t={t} lang={lang} />
+        <Showcase t={t} lang={lang} />
         <Stats t={t} />
         <How t={t} lang={lang} />
         <Diagram t={t} />

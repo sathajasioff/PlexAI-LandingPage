@@ -445,3 +445,38 @@ a:hover { color: #D3EEFD; }
 .btn-primary:hover { background: linear-gradient(120deg, #1E55D6 0%, #2577E0 100%); box-shadow: 0 16px 40px -12px rgba(38, 105, 236, 0.75); }
 .logo-img { width: 22px; height: auto; display: block; }
 .brand { gap: 9px; }
+
+/* ---------- Product showcase (replaces laptop + phone) ---------- */
+.showcase-sec { padding: 40px 0 64px; }
+.showcase-head { max-width: 720px; }
+.showcase-head .sub { margin-top: 16px; }
+.showcase { position: relative; margin-top: 120px; perspective: 1800px; --tilt: 0deg; --lift: 0px; --scale: 1; }
+.showcase::before { content: ''; position: absolute; inset: -80px -24px -20px; border-radius: 28px; background-image: linear-gradient(rgba(56, 168, 247, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 168, 247, 0.06) 1px, transparent 1px); background-size: 40px 40px; -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 75%); mask-image: radial-gradient(ellipse at center, #000 35%, transparent 75%); pointer-events: none; }
+.showcase-glow { position: absolute; left: 8%; right: 8%; top: 10%; bottom: 0; background: radial-gradient(ellipse, rgba(38, 105, 236, 0.45), rgba(10, 11, 20, 0) 70%); filter: blur(50px); }
+.showcase-frame { position: relative; padding: 10px; border-radius: 22px; background: linear-gradient(160deg, rgba(56, 168, 247, 0.35), rgba(38, 105, 236, 0.08) 40%, rgba(255, 255, 255, 0.04)); box-shadow: 0 60px 140px -50px rgba(0, 0, 0, 0.95); transform: rotateX(var(--tilt)) translateY(var(--lift)) scale(var(--scale)); transform-origin: 50% 100%; will-change: transform; }
+.showcase-img { position: relative; border-radius: 14px; background: #F2F5FB; }
+.showcase-img img { width: 100%; height: auto; aspect-ratio: 16 / 8.5; object-fit: cover; object-position: top left; border-radius: 14px; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+.callout { position: absolute; top: 13%; width: 0; height: 0; }
+.callout-dot { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #37B9F7; border: 2px solid #fff; box-shadow: 0 0 0 0 rgba(55, 185, 247, 0.7); opacity: 0; transform: scale(0.4); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); transition-delay: var(--d); }
+.showcase.is-in .callout-dot { opacity: 1; transform: none; animation: ping 2.4s calc(var(--d) + 600ms) infinite; }
+.callout-line { position: absolute; left: -0.5px; bottom: 0; width: 1px; height: 96px; background: linear-gradient(rgba(55, 185, 247, 0.9), rgba(55, 185, 247, 0.2)); transform: scaleY(0); transform-origin: bottom; transition: transform 0.7s var(--ease); transition-delay: calc(var(--d) + 150ms); }
+.showcase.is-in .callout-line { transform: scaleY(1); }
+.callout-box { position: absolute; left: 0; bottom: 96px; transform: translate(-50%, 10px); white-space: nowrap; padding: 10px 14px; border-radius: 12px; background: rgba(11, 19, 36, 0.92); border: 1px solid rgba(56, 168, 247, 0.4); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.8); opacity: 0; transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); transition-delay: calc(var(--d) + 450ms); }
+.showcase.is-in .callout-box { opacity: 1; transform: translate(-50%, 0); }
+.callout-box span { display: block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+.callout-box b { display: block; margin-top: 3px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.callout:first-child .callout-box b { color: var(--mint); }
+.callout-list { display: none; }
+.stats-sec { padding-top: 0; }
+
+@media (max-width: 980px) {
+  .showcase { margin-top: 36px; }
+  .callout-box, .callout-line { display: none; }
+  .callout-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; position: relative; }
+  .callout-list > div { padding: 14px 16px; border-radius: 14px; background: var(--card); border: 1px solid rgba(56, 168, 247, 0.25); }
+  .callout-list span { display: block; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+  .callout-list b { display: block; margin-top: 4px; font-size: 15px; font-weight: 600; }
+  .showcase-frame { padding: 6px; border-radius: 14px; }
+  .showcase-img, .showcase-img img { border-radius: 9px; }
+  .callout-dot { width: 9px; height: 9px; left: -4.5px; top: -4.5px; border-width: 1.5px; }
+}
