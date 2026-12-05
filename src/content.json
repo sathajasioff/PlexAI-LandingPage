@@ -934,6 +934,29 @@
             ]
           ]
         ]
+      },
+      "final": {
+        "badge": "Built for Quebec plex investors",
+        "h": "Start finding better plex deals today.",
+        "sub": "Every listing scored, every number explained — on your own financing, in French or English.",
+        "cta2": "See pricing",
+        "card_h": "Deal score",
+        "status": "Strong buy",
+        "inner_k": "Best match this month",
+        "inner_v": "88 / 100",
+        "months": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct"
+        ],
+        "sample": "Sample data"
       }
     }
   },
@@ -1872,6 +1895,29 @@
             ]
           ]
         ]
+      },
+      "final": {
+        "badge": "Conçu pour les investisseurs en plex du Québec",
+        "h": "Trouvez de meilleures occasions dès aujourd’hui.",
+        "sub": "Chaque inscription notée, chaque chiffre expliqué — selon votre financement, en français ou en anglais.",
+        "cta2": "Voir les tarifs",
+        "card_h": "Score de l’occasion",
+        "status": "Achat fort",
+        "inner_k": "Meilleure correspondance du mois",
+        "inner_v": "88 / 100",
+        "months": [
+          "janv.",
+          "févr.",
+          "mars",
+          "avr.",
+          "mai",
+          "juin",
+          "juil.",
+          "août",
+          "sept.",
+          "oct."
+        ],
+        "sample": "Données exemples"
       }
     }
   }

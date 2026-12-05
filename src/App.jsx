@@ -3,7 +3,7 @@ import CONTENT from './content.json';
 import DealChecker from './DealChecker.jsx';
 import ScoreExplainer from './ScoreExplainer.jsx';
 import Pricing from './Pricing.jsx';
-import { HeroV2, SmartSearchV2, DashboardV2, FeatureRowsV2, SourcesV2, FeaturesV2, HowV2, ReviewsV2, FaqV2, ContactV2 } from './V2.jsx';
+import { HeroV2, SmartSearchV2, DashboardV2, FeatureRowsV2, SourcesV2, FeaturesV2, HowV2, ReviewsV2, FaqV2, ContactV2, FinalV2 } from './V2.jsx';
 import { useSmoothScroll, useReveal, SplitText, CountUp, prefersReducedMotion } from './anim.jsx';
 
 const img = (lang, name) => `/images/${lang}/${name}.png`;
@@ -413,6 +413,7 @@ export default function App() {
         <ReviewsV2 t={t} />
         <FaqV2 t={t} />
         <ContactV2 t={t} />
+        <FinalV2 t={t} />
       </main>
       )}
       <Footer t={t} />
