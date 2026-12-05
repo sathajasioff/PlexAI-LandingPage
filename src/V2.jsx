@@ -507,35 +507,17 @@ export function FeatureRowsV2({ t, lang }) {
 }
 
 /* ------------------------------------------------------------ Final banner */
-const BARS = [34, 72, 52, 60, 46, 100, 40, 72, 22, 60];
 export function FinalV2({ t }) {
-  const f = t.v2.final;
   return (
     <section className="v-sec v-final-sec">
       <div className="wrap">
-        <div className="v-panel v-final">
-          <div className="v-final-copy">
-            <Badge icon={I.house} className="reveal">{f.badge}</Badge>
-            <SplitText className="v-h2 v-left v-final-h" text={f.h} />
-            <p className="v-sub v-left reveal">{f.sub}</p>
-            <div className="v-ctas reveal">
-              <a href="#contact" className="v-btn v-btn-blue">{t.cta1} <Arrow /></a>
-              <a href={t.lang === 'en' ? '/pricing' : '/tarifs'} className="v-btn v-btn-dark">{f.cta2}</a>
-            </div>
-          </div>
-          <div className="v-fcard reveal" style={{ transitionDelay: '150ms' }}>
-            <div className="v-fcard-h"><b>{f.card_h}</b><span><Tick />{f.status}</span></div>
-            <div className="v-fcard-in">
-              <small>{f.inner_k}</small>
-              <strong>{f.inner_v}</strong>
-              <div className="v-bars">
-                <i className="v-bars-line" />
-                {BARS.map((h, k) => (
-                  <div key={k} className={h === 100 ? 'is-top' : ''}><span style={{ height: `${h}%`, transitionDelay: `${300 + k * 60}ms` }} /><em>{f.months[k]}</em></div>
-                ))}
-              </div>
-              <p className="v-fcard-s">{f.sample}</p>
-            </div>
+        <div className="v-final reveal">
+          <div className="v-final-glow" aria-hidden="true" />
+          <img className="v-final-logo" src="/logo-96.png" alt="" width="56" height="74" />
+          <h2 className="v-final-h">{t.fin_h_a}<br /><span>{t.fin_h_b}</span></h2>
+          <div className="v-ctas v-final-ctas">
+            <a href="#contact" className="v-btn v-btn-blue">{t.cta1} <Arrow /></a>
+            <a href="#contact" className="v-btn v-btn-light">{t.fin_cta2}</a>
           </div>
         </div>
       </div>
