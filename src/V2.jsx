@@ -95,16 +95,6 @@ export function HeroV2({ t, lang }) {
           <QuebecMap v={v} />
         </div>
       </div>
-      <div className="wrap">
-        <div className="v-shot reveal">
-          <div className="v-shot-bar"><i /><i /><i /><span>app.plexai.ca</span></div>
-          <img src={img(lang, 'laptop')} alt={t.shotlabel} />
-        </div>
-        <div className="v-sources reveal">
-          <p>{t.sources_label}</p>
-          <div>{t.sources.map((s, i) => <span key={s}><Ico d={[I.doc, I.map, I.scale, I.pct, I.key][i]} size={18} />{s}</span>)}</div>
-        </div>
-      </div>
     </section>
   );
 }
@@ -319,6 +309,196 @@ export function ContactV2({ t }) {
               data-cookie-consent-provider="auto"
               title="PlexAI Lead Form"
             />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------ Smart search console */
+function useTypewriter(lines) {
+  const [i, setI] = useState(0);
+  const [text, setText] = useState('');
+  const [phase, setPhase] = useState('typing');
+  useEffect(() => { setI(0); setText(''); setPhase('typing'); }, [lines]);
+  useEffect(() => {
+    const full = lines[i];
+    if (prefersReducedMotion()) { setText(full); setPhase('results'); return undefined; }
+    let id;
+    if (phase === 'typing') {
+      if (text.length < full.length) id = setTimeout(() => setText(full.slice(0, text.length + 1)), 40);
+      else id = setTimeout(() => setPhase('searching'), 300);
+    } else if (phase === 'searching') {
+      id = setTimeout(() => setPhase('results'), 1500);
+    } else if (phase === 'results') {
+      id = setTimeout(() => setPhase('erasing'), 4200);
+    } else if (text.length > 0) {
+      id = setTimeout(() => setText(text.slice(0, -2)), 14);
+    } else {
+      setI((i + 1) % lines.length); setPhase('typing');
+    }
+    return () => clearTimeout(id);
+  }, [text, phase, i, lines]);
+  return { text, phase, i };
+}
+
+export function SmartSearchV2({ t }) {
+  const s = t.v2.search;
+  const { text, phase, i } = useTypewriter(t.queries);
+  const order = [i % 3, (i + 1) % 3, (i + 2) % 3];
+  const showResults = phase === 'results';
+  return (
+    <section className="v-sec v-search-sec">
+      <div className="wrap">
+        <div className="vc reveal">
+          <div className="vc-in">
+            <div className="vc-tabs">{s.tabs.map((tb, k) => <span key={tb} className={k === 0 ? 'is-on' : ''}>{tb}</span>)}</div>
+            <div className="vc-input">
+              <Ico d={I.search} size={22} />
+              <span className="vc-text" aria-live="off">{text}<i className="vc-caret" /></span>
+              <span className="vc-go">{t.analyze}</span>
+            </div>
+            <div className="vc-k">
+              {showResults ? <>{s.matches} · 3 <em>{s.sample}</em></> : phase === 'typing' ? ' ' : s.searching}
+            </div>
+            <div className={`vc-grid ${showResults ? 'is-res' : ''}`}>
+              {order.map((ri, k) => {
+                const [name, city, price, score, note] = t.v2.results[ri];
+                return (
+                  <div className="vc-card" key={k}>
+                    <div className="vc-skel" aria-hidden="true"><i /><i /><i /></div>
+                    <div className="vc-res" style={{ transitionDelay: `${k * 110}ms` }}>
+                      <div className="vc-res-top"><div><b>{name}</b><span>{city}</span></div><em>{score}</em></div>
+                      <div className="vc-res-foot"><b>{price}</b><span>{note}</span></div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+        <div className="vc-sources reveal">
+          <span>{t.sources_label}</span>
+          {t.sources.map((x) => <i key={x}>{x}</i>)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------ Dashboard (sample data) */
+const DASH_ICONS = [I.house, I.spark, I.pct, I.bell];
+const CHART = [58, 61, 59, 64, 63, 68, 72, 70, 74, 79, 77, 84];
+export function DashboardV2({ t }) {
+  const d = t.v2.dash;
+  const W = 1000; const H = 260; const pad = 10;
+  const pts = CHART.map((v, k) => [pad + (k * (W - 2 * pad)) / (CHART.length - 1), H - ((v - 50) / 40) * H]);
+  const path = pts.map(([x, y], k) => {
+    if (!k) return `M${x},${y}`;
+    const [px, py] = pts[k - 1]; const cx = (px + x) / 2;
+    return `C${cx},${py} ${cx},${y} ${x},${y}`;
+  }).join(' ');
+  const tipIdx = [6, 11];
+  const total = d.donut.reduce((a, [, n]) => a + Number(n), 0);
+  let acc = 0;
+  const DCOL = ['var(--accent)', '#7FA6F5', '#D3DFF8'];
+  return (
+    <section className="v-sec v-dash-sec">
+      <div className="wrap">
+        <div className="v-head">
+          <Badge icon={I.gauge} className="reveal">{d.kick}</Badge>
+          <SplitText className="v-h2" text={d.h} />
+          <p className="v-sub reveal">{d.sub}</p>
+        </div>
+        <div className="vd-stats">
+          {d.stats.map(([label, val, pct, note], k) => (
+            <div className="vd-stat reveal" key={label} style={{ transitionDelay: `${k * 80}ms` }}>
+              <div className="vd-stat-top"><span>{label}</span><i><Ico d={DASH_ICONS[k]} size={22} /></i></div>
+              <b>{val}</b>
+              <p className={k === 3 ? 'down' : 'up'}>
+                <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d={k === 3 ? 'M1 2l5 5 3-3 7 6M16 6v4h-4' : 'M1 10l5-5 3 3 7-6M12 2h4v4'} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                <em>{pct}</em> {note}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="vd-card vd-chart reveal">
+          <div className="vd-card-h"><h3>{d.chart_h}</h3><span className="vd-sel">{d.chart_sel}<Ico d="M6 9l6 6 6-6" size={14} /></span></div>
+          <div className="vd-plot">
+            <div className="vd-y">{[90, 80, 70, 60, 50].map((v) => <span key={v}>{v}</span>)}</div>
+            <div className="vd-area">
+              <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+                {[0, 1, 2, 3, 4].map((g) => <line key={g} x1="0" x2={W} y1={(g * H) / 4} y2={(g * H) / 4} />)}
+                <path className="vd-fill" d={`${path} L${W - pad},${H} L${pad},${H} Z`} />
+                <path className="vd-line" d={path} />
+              </svg>
+              {tipIdx.map((ti, k) => (
+                <span className="vd-tip" key={ti} style={{ left: `${(pts[ti][0] / W) * 100}%`, top: `${(pts[ti][1] / H) * 100}%`, transitionDelay: `${900 + k * 250}ms` }}>{d.tips[k]}</span>
+              ))}
+            </div>
+          </div>
+          <div className="vd-x">{CHART.map((_, k) => <span key={k}>{(t.lang === 'en' ? 'W' : 'S') + (k + 1)}</span>)}</div>
+        </div>
+        <div className="vd-row">
+          <div className="vd-card vd-table reveal">
+            <div className="vd-card-h"><h3>{d.table_h}</h3><span className="vd-tag">{d.sample}</span></div>
+            <div className="vd-tbl">
+              <div className="vd-tr vd-th">{d.cols.map((c) => <span key={c}>{c}</span>)}</div>
+              {d.rows.map(([n, city, price, score]) => (
+                <div className="vd-tr" key={n}>
+                  <span className="vd-prop"><i><Ico d={I.house} size={16} /></i>{n}</span><span>{city}</span><span>{price}</span><span><em className="vd-score">{score}</em></span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="vd-card vd-donut reveal" style={{ transitionDelay: '120ms' }}>
+            <div className="vd-card-h"><h3>{d.donut_h}</h3></div>
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              {d.donut.map(([, n], k) => {
+                const frac = Number(n) / total; const len = frac * 301.6;
+                const el = <circle key={k} cx="60" cy="60" r="48" fill="none" stroke={DCOL[k]} strokeWidth="14" strokeDasharray={`${len - 3} ${301.6 - len + 3}`} strokeDashoffset={-acc} transform="rotate(-90 60 60)" />;
+                acc += len; return el;
+              })}
+              <text x="60" y="58" textAnchor="middle" className="vd-dn">{total}</text>
+              <text x="60" y="74" textAnchor="middle" className="vd-dl">{t.v2.search.matches}</text>
+            </svg>
+            <ul>{d.donut.map(([l, n], k) => <li key={l}><i style={{ background: DCOL[k] }} />{l}<b>{n}</b></li>)}</ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------ Key feature rows */
+export function FeatureRowsV2({ t, lang }) {
+  const f = t.v2.frows;
+  const [tab, setTab] = useState(0);
+  const [k, label, title, body, pts] = f.items[tab];
+  return (
+    <section id="tools" className="v-sec">
+      <div className="wrap">
+        <div className="v-head">
+          <Badge icon={I.spark} className="reveal">{f.kick}</Badge>
+          <SplitText className="v-h2" text={f.h} />
+          <p className="v-sub reveal">{f.sub}</p>
+        </div>
+        <div className="vf-tabs reveal" role="tablist">
+          {f.items.map((it, n) => (
+            <button type="button" role="tab" aria-selected={tab === n} key={it[0]} className={tab === n ? 'is-on' : ''} onClick={() => setTab(n)}>{it[1]}</button>
+          ))}
+        </div>
+        <div className="reveal">
+          <div className="vf" key={k}>
+            <div className="vf-img"><img src={img(lang, k)} alt={title} loading="lazy" /></div>
+            <div className="vf-txt">
+              <span className="v-ico"><Ico d={[I.doc, I.map, I.calc, I.pct, I.bell][tab]} /></span>
+              <h3>{title}</h3>
+              <p>{body}</p>
+              <ul>{pts.map((p) => <li key={p}><Tick />{p}</li>)}</ul>
+              <a href="#contact" className="v-btn v-btn-dark">{t.cta1} <Arrow /></a>
+            </div>
           </div>
         </div>
       </div>

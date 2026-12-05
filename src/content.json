@@ -759,7 +759,182 @@
         "Your own numbers"
       ],
       "rev_kick": "Trusted by Quebec investors",
-      "faq_kick": "Questions, answered"
+      "faq_kick": "Questions, answered",
+      "results": [
+        [
+          "Sample triplex",
+          "Rosemont, Montréal",
+          "$849,000",
+          "88",
+          "14% below market"
+        ],
+        [
+          "Sample duplex",
+          "Limoilou, Québec",
+          "$489,000",
+          "81",
+          "+$410/mo cash flow"
+        ],
+        [
+          "Sample fourplex",
+          "Fleurimont, Sherbrooke",
+          "$629,000",
+          "76",
+          "Price drop this week"
+        ]
+      ],
+      "search": {
+        "tabs": [
+          "Smart search",
+          "Address",
+          "Link"
+        ],
+        "searching": "Searching the market…",
+        "matches": "Matches",
+        "sample": "Sample results"
+      },
+      "dash": {
+        "kick": "Your dashboard",
+        "h": "Everything in one view.",
+        "sub": "Track new matches, scores and price drops across the markets you watch. Sample data shown.",
+        "stats": [
+          [
+            "New matches",
+            "128",
+            "12%",
+            "up from last week"
+          ],
+          [
+            "Strong buys",
+            "24",
+            "4%",
+            "up from last week"
+          ],
+          [
+            "Avg. cap rate",
+            "6.1%",
+            "0.3 pt",
+            "up from last month"
+          ],
+          [
+            "Price drops",
+            "37",
+            "8%",
+            "down from last week"
+          ]
+        ],
+        "chart_h": "Average AI score of your matches",
+        "chart_sel": "Last 12 weeks",
+        "tips": [
+          "72",
+          "84"
+        ],
+        "table_h": "Top matches",
+        "cols": [
+          "Property",
+          "City",
+          "Price",
+          "Score"
+        ],
+        "rows": [
+          [
+            "Sample triplex",
+            "Montréal",
+            "$849,000",
+            "88"
+          ],
+          [
+            "Sample duplex",
+            "Québec",
+            "$489,000",
+            "81"
+          ],
+          [
+            "Sample fourplex",
+            "Sherbrooke",
+            "$629,000",
+            "76"
+          ]
+        ],
+        "donut_h": "Verdicts",
+        "donut": [
+          [
+            "Strong buy",
+            "24"
+          ],
+          [
+            "Buy",
+            "61"
+          ],
+          [
+            "Hold",
+            "43"
+          ]
+        ],
+        "sample": "Sample data"
+      },
+      "frows": {
+        "kick": "Key features",
+        "h": "The tools that win plex deals.",
+        "sub": "Deep analysis, zoning, financing, price history and alerts — built for the Quebec market.",
+        "items": [
+          [
+            "deep",
+            "Deep analysis",
+            "A full deep analysis in one click",
+            "Financing, revenue, expenses, valuation, projections, BRRRR and due diligence — run on your own down payment and rate, then exported to PDF.",
+            [
+              "Cash-on-cash, DSCR and break-even",
+              "BRRRR and scenario modelling",
+              "One-click PDF export"
+            ]
+          ],
+          [
+            "zoning",
+            "Zoning",
+            "Zoning & development potential",
+            "Satellite view, Street View, the zone rules and an all-in deal estimate — renovation included — on a single screen.",
+            [
+              "Bylaw decoded city by city",
+              "Renovation and after-reno value estimate",
+              "Honest: no number we can’t stand behind"
+            ]
+          ],
+          [
+            "fin",
+            "Financing",
+            "Financing that recalculates as you type",
+            "Adjust offer price, down payment and rate — mortgage, transfer tax and cash to close update live.",
+            [
+              "Listing data vs assumptions, clearly marked",
+              "Quebec welcome tax computed",
+              "Annual operating statement built for you"
+            ]
+          ],
+          [
+            "price",
+            "Price history",
+            "Price history & price drops",
+            "See every reduction since the property was listed. Motivated sellers stand out — often your best negotiation opening.",
+            [
+              "Full event timeline",
+              "Total drop from the first list price",
+              "Drops feed straight into your alerts"
+            ]
+          ],
+          [
+            "alerts",
+            "Alerts",
+            "Be first when a deal appears",
+            "Set your criteria once. New matches and price drops are tracked for you, so you can act while others are still searching.",
+            [
+              "Saved searches on your buy box",
+              "New listings and price drops",
+              "Email alerts the moment they land"
+            ]
+          ]
+        ]
+      }
     }
   },
   "fr": {
@@ -1522,7 +1697,182 @@
         "Vos propres chiffres"
       ],
       "rev_kick": "Adopté par des investisseurs québécois",
-      "faq_kick": "Vos questions, nos réponses"
+      "faq_kick": "Vos questions, nos réponses",
+      "results": [
+        [
+          "Triplex exemple",
+          "Rosemont, Montréal",
+          "849 000 $",
+          "88",
+          "14 % sous le marché"
+        ],
+        [
+          "Duplex exemple",
+          "Limoilou, Québec",
+          "489 000 $",
+          "81",
+          "+410 $/mois de flux"
+        ],
+        [
+          "Quadruplex exemple",
+          "Fleurimont, Sherbrooke",
+          "629 000 $",
+          "76",
+          "Baisse de prix cette semaine"
+        ]
+      ],
+      "search": {
+        "tabs": [
+          "Recherche intelligente",
+          "Adresse",
+          "Lien"
+        ],
+        "searching": "Recherche dans le marché…",
+        "matches": "Correspondances",
+        "sample": "Résultats exemples"
+      },
+      "dash": {
+        "kick": "Votre tableau de bord",
+        "h": "Tout en un coup d’œil.",
+        "sub": "Suivez les nouvelles correspondances, les scores et les baisses de prix dans vos marchés. Données exemples.",
+        "stats": [
+          [
+            "Nouvelles correspondances",
+            "128",
+            "12 %",
+            "de plus que la semaine dernière"
+          ],
+          [
+            "Achats forts",
+            "24",
+            "4 %",
+            "de plus que la semaine dernière"
+          ],
+          [
+            "Cap moyen",
+            "6,1 %",
+            "0,3 pt",
+            "de plus que le mois dernier"
+          ],
+          [
+            "Baisses de prix",
+            "37",
+            "8 %",
+            "de moins que la semaine dernière"
+          ]
+        ],
+        "chart_h": "Score IA moyen de vos correspondances",
+        "chart_sel": "12 dernières semaines",
+        "tips": [
+          "72",
+          "84"
+        ],
+        "table_h": "Meilleures correspondances",
+        "cols": [
+          "Propriété",
+          "Ville",
+          "Prix",
+          "Score"
+        ],
+        "rows": [
+          [
+            "Triplex exemple",
+            "Montréal",
+            "849 000 $",
+            "88"
+          ],
+          [
+            "Duplex exemple",
+            "Québec",
+            "489 000 $",
+            "81"
+          ],
+          [
+            "Quadruplex exemple",
+            "Sherbrooke",
+            "629 000 $",
+            "76"
+          ]
+        ],
+        "donut_h": "Verdicts",
+        "donut": [
+          [
+            "Achat fort",
+            "24"
+          ],
+          [
+            "Achat",
+            "61"
+          ],
+          [
+            "Attendre",
+            "43"
+          ]
+        ],
+        "sample": "Données exemples"
+      },
+      "frows": {
+        "kick": "Fonctionnalités clés",
+        "h": "Les outils qui font gagner des plex.",
+        "sub": "Analyse approfondie, zonage, financement, historique des prix et alertes — conçus pour le marché québécois.",
+        "items": [
+          [
+            "deep",
+            "Analyse approfondie",
+            "Une analyse approfondie en un clic",
+            "Financement, revenus, dépenses, valeur, projections, BRRRR et vérification diligente — selon votre mise de fonds et votre taux, puis exportés en PDF.",
+            [
+              "Rendement, RCD et seuil de rentabilité",
+              "BRRRR et scénarios",
+              "Export PDF en un clic"
+            ]
+          ],
+          [
+            "zoning",
+            "Zonage",
+            "Zonage et potentiel de développement",
+            "Vue satellite, Street View, règles de zone et estimation globale — rénovations incluses — sur un seul écran.",
+            [
+              "Règlement décodé ville par ville",
+              "Estimation des rénovations et de la valeur après travaux",
+              "Honnête : aucun chiffre que nous ne pouvons défendre"
+            ]
+          ],
+          [
+            "fin",
+            "Financement",
+            "Un financement qui se recalcule pendant que vous tapez",
+            "Ajustez le prix offert, la mise de fonds et le taux — hypothèque, droits de mutation et liquidités requises se mettent à jour.",
+            [
+              "Données de l’inscription vs hypothèses, bien identifiées",
+              "Taxe de bienvenue calculée",
+              "État des résultats annuel préparé pour vous"
+            ]
+          ],
+          [
+            "price",
+            "Historique des prix",
+            "Historique et baisses de prix",
+            "Voyez chaque réduction depuis l’inscription. Les vendeurs motivés ressortent — souvent votre meilleure ouverture de négociation.",
+            [
+              "Chronologie complète",
+              "Baisse totale depuis le premier prix",
+              "Les baisses alimentent vos alertes"
+            ]
+          ],
+          [
+            "alerts",
+            "Alertes",
+            "Soyez premier quand une occasion apparaît",
+            "Définissez vos critères une fois. Les nouvelles correspondances et baisses de prix sont suivies pour vous.",
+            [
+              "Recherches enregistrées selon vos critères",
+              "Nouvelles inscriptions et baisses de prix",
+              "Alertes courriel dès leur arrivée"
+            ]
+          ]
+        ]
+      }
     }
   }
 }
