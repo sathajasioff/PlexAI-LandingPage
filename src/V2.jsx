@@ -81,7 +81,7 @@ export function HeroV2({ t, lang }) {
       <div className="wrap v-hero-grid">
         <div className="v-hero-copy">
           <Badge icon={I.spark} className="reveal">{t.badge}</Badge>
-          <SplitText as="h1" className="v-h1" text={t.h1a} accent={t.h1b} delay={80} />
+          <SplitText as="h1" className="v-h1" text={t.h1a} accent={t.h1b} breakAccent delay={80} />
           <p className="v-lead reveal" style={{ transitionDelay: '200ms' }}>{t.sub}</p>
           <div className="v-ctas reveal" style={{ transitionDelay: '280ms' }}>
             <a href="#contact" className="v-btn v-btn-dark">{t.cta1} <Arrow /></a>
