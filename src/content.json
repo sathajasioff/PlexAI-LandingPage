@@ -15,7 +15,7 @@
   "cta1": "Book a demo",
   "cta2": "See how it works",
   "micro": "Bilingual FR / EN · Built on official government data · All of Quebec",
-  "shotlabel": "Real PlexAi screen · Deep Analysis",
+  "shotlabel": "PlexAi deep analysis",
   "cmp_eyebrow": "Same listing · two ways",
   "cmp_h_a": "Manual search.",
   "cmp_h_b": "Or PlexAi.",
@@ -250,8 +250,8 @@
     "Product",
     [
      [
-      "#produit",
-      "Product"
+      "#features",
+      "Features"
      ],
      [
       "#comparer",
@@ -726,7 +726,8 @@
      "All prices are in Canadian dollars (CAD)."
     ]
    ]
-  }
+  },
+  "nav_features": "Features"
  },
  "fr": {
   "lang": "fr",
@@ -744,7 +745,7 @@
   "cta1": "Réserver une démo",
   "cta2": "Voir comment ça marche",
   "micro": "Bilingue FR / EN · Fondé sur des données gouvernementales officielles · Tout le Québec",
-  "shotlabel": "Vrai écran PlexAi · Analyse approfondie",
+  "shotlabel": "Analyse approfondie PlexAi",
   "cmp_eyebrow": "Même inscription · deux façons",
   "cmp_h_a": "Recherche manuelle.",
   "cmp_h_b": "Ou PlexAi.",
@@ -979,8 +980,8 @@
     "Produit",
     [
      [
-      "#produit",
-      "Produit"
+      "#features",
+      "Fonctionnalités"
      ],
      [
       "#comparer",
@@ -1455,6 +1456,7 @@
      "Tous les prix sont en dollars canadiens (CAD)."
     ]
    ]
-  }
+  },
+  "nav_features": "Fonctionnalités"
  }
 }
