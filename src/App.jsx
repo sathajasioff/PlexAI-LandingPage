@@ -3,6 +3,7 @@ import CONTENT from './content.json';
 import DealChecker from './DealChecker.jsx';
 import ScoreExplainer from './ScoreExplainer.jsx';
 import Pricing from './Pricing.jsx';
+import { HeroV2, SourcesV2, FeaturesV2, HowV2, ReviewsV2, FaqV2, ContactV2 } from './V2.jsx';
 import { useSmoothScroll, useReveal, SplitText, CountUp, prefersReducedMotion } from './anim.jsx';
 
 const img = (lang, name) => `/images/${lang}/${name}.png`;
@@ -61,7 +62,7 @@ function Nav({ t, lang, setLang, theme, setTheme }) {
             )}
           </button>
           <a href="https://www.plexai.ca/login" className="nav-login hide-md">{t.login}</a>
-          <a href="#contact" className="btn btn-brand btn-sm">{t.cta_nav}</a>
+          <a href={hrefFix('#contact')} className="btn btn-brand btn-sm">{t.cta_nav}</a>
         </div>
       </div>
     </header>
@@ -400,14 +401,15 @@ export default function App() {
         </main>
       ) : (
       <main>
-        <Hero t={t} lang={lang} />
-        <KeyFeatures t={t} />
+        <HeroV2 t={t} lang={lang} />
         <Compare t={t} />
-        <Steps t={t} lang={lang} />
+        <SourcesV2 t={t} />
+        <FeaturesV2 t={t} />
+        <HowV2 t={t} lang={lang} />
         <ScoreExplainer t={t} />
-        <Quotes t={t} />
-        <LeadForm t={t} />
-        <Faq t={t} />
+        <ReviewsV2 t={t} />
+        <FaqV2 t={t} />
+        <ContactV2 t={t} />
       </main>
       )}
       <Footer t={t} />
