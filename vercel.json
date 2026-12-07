@@ -1,7 +1,9 @@
 {
+  "redirects": [
+    { "source": "/version-2", "destination": "/", "permanent": false },
+    { "source": "/version-2/:path*", "destination": "/", "permanent": false }
+  ],
   "rewrites": [
-    { "source": "/version-2", "destination": "/version-2/index.html" },
-    { "source": "/version-2/((?!assets/).*)", "destination": "/version-2/index.html" },
-    { "source": "/((?!assets/|images/|version-2/|.*\\..*).*)", "destination": "/index.html" }
+    { "source": "/((?!assets/|images/|.*\\..*).*)", "destination": "/index.html" }
   ]
 }

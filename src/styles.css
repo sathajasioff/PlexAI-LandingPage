@@ -954,3 +954,79 @@ a { color: var(--accent); }
   .step2-shot::-webkit-scrollbar { display: none; }
   .step2-shot img { width: 165%; max-width: none; }
 }
+
+/* =====================================================================
+   STANDARD / CLEAN LAYER — white page, solid accents, soft shadows
+   ===================================================================== */
+html:not([data-theme='dark']) {
+  --bg: #FFFFFF;
+  --bg-2: #F7F9FC;
+  --line: rgba(11, 22, 51, 0.08);
+  --line-2: rgba(11, 22, 51, 0.12);
+  --shadow: 0 1px 2px rgba(11, 22, 51, 0.04), 0 8px 24px -12px rgba(11, 22, 51, 0.10);
+  --shadow-lg: 0 1px 2px rgba(11, 22, 51, 0.04), 0 16px 40px -20px rgba(11, 22, 51, 0.16);
+  --nav-bg: rgba(255, 255, 255, 0.92);
+}
+[data-theme='dark'] {
+  --nav-bg: rgba(10, 14, 24, 0.85);
+  --shadow-lg: 0 20px 50px -24px rgba(0, 0, 0, 0.8);
+}
+
+/* solid accent text instead of gradients */
+.grad, .split-i.accent, .story-n { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: var(--accent) !important; -webkit-text-fill-color: currentColor; }
+
+/* buttons: solid brand blue */
+.btn-brand { background: #2563EB; box-shadow: 0 1px 2px rgba(11, 22, 51, 0.1); }
+.btn-brand:hover { background: #1D4FD8; box-shadow: 0 6px 16px -8px rgba(37, 99, 235, 0.6); }
+[data-theme='dark'] .btn-brand { background: #2F6FF0; }
+
+/* standard header bar */
+.nav { top: 0; padding: 0; }
+.nav-pill, .nav.is-scrolled .nav-pill { max-width: none; border-radius: 0; padding: 12px max(24px, calc((100vw - 1200px) / 2 + 24px)); background: var(--nav-bg); border: 0; border-bottom: 1px solid var(--line); box-shadow: none; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.nav.is-scrolled .nav-pill { box-shadow: 0 1px 0 var(--line); }
+
+/* hero: centred, one product screenshot */
+.hero { padding: 140px 0 72px; overflow: visible; }
+.hero-aurora, .hero-lines { display: none !important; }
+.hero-center { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero-center .display { max-width: 15em; margin-left: auto; margin-right: auto; }
+.hero .hero-lead { flex: none; max-width: 620px; margin: 22px auto 0; text-align: center; }
+.hero-ctas { justify-content: center; margin-top: 32px; }
+.hero-micro { margin: 16px 0 0; font-size: 13px; color: var(--dim); }
+.hero-shot { max-width: 1080px; margin: 56px auto 0; border-radius: 16px; overflow: hidden; background: var(--card); border: 1px solid var(--line-2); box-shadow: var(--shadow-lg); }
+.hero-shot-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--bg-2); }
+.hero-shot-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-2); }
+.hero-shot-bar span { margin-left: 10px; font-family: var(--mono); font-size: 12px; color: var(--dim); }
+.hero-shot img { width: 100%; height: auto; display: block; }
+.sources { justify-content: center; margin-top: 32px; }
+
+/* section rhythm: alternate white / light grey bands */
+.sec { padding: 96px 0; }
+#comparer, #score, #contact { background: var(--bg-2); }
+.kf-sec { padding: 96px 0 24px; }
+.kf { background: transparent; border: 0; padding: 0; border-radius: 0; }
+.kf::after, .kf-mesh { display: none; }
+.kf-grid { margin-top: 48px; }
+.kf-item { padding: 28px 20px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.kf-ico { width: 44px; height: 44px; padding: 9px; border-radius: 12px; background: var(--accent-soft); color: var(--accent) !important; }
+
+/* calmer cards */
+.vs-ai { box-shadow: var(--shadow-lg); }
+.vs-ai::before { display: none; }
+.vs-manual { background: var(--card); }
+.step2.is-on { box-shadow: var(--shadow-lg); }
+.se, .dc { box-shadow: var(--shadow); }
+.se-score { background: var(--bg-2); }
+.quotes { background: var(--card); box-shadow: var(--shadow); }
+.lead { background: var(--card); box-shadow: var(--shadow); }
+.mess-tab { transform: none; }
+
+@media (max-width: 640px) {
+  .nav-pill, .nav.is-scrolled .nav-pill { padding: 10px 16px; }
+  .hero { padding: 104px 0 56px; }
+  .hero-ctas { width: 100%; }
+  .hero-shot { margin-top: 40px; border-radius: 12px; }
+  .sec { padding: 72px 0; }
+  .kf-sec { padding: 72px 0 8px; }
+  .kf-item { padding: 20px 12px; }
+}
