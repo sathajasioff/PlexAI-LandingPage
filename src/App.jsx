@@ -15,6 +15,9 @@ function initialLang() {
   try {
     const q = new URLSearchParams(window.location.search).get('lang');
     if (q === 'en' || q === 'fr') return q;
+    const p = window.location.pathname;
+    if (/^\/(politique-de-confidentialite|conditions-utilisation)\/?$/.test(p)) return 'fr';
+    if (/^\/(privacy-policy|terms-of-use)\/?$/.test(p)) return 'en';
     const saved = window.localStorage.getItem('plexai-lang');
     if (saved === 'en' || saved === 'fr') return saved;
   } catch (e) { /* storage unavailable */ }
