@@ -280,12 +280,12 @@
         "Legal",
         [
           [
-            "#",
-            "Privacy"
+            "/privacy-policy",
+            "Privacy policy"
           ],
           [
-            "#",
-            "Terms"
+            "/terms-of-use",
+            "Terms of use"
           ]
         ]
       ]
@@ -1233,12 +1233,12 @@
         "Légal",
         [
           [
-            "#",
-            "Confidentialité"
+            "/politique-de-confidentialite",
+            "Politique de confidentialité"
           ],
           [
-            "#",
-            "Conditions"
+            "/conditions-utilisation",
+            "Conditions d’utilisation"
           ]
         ]
       ]

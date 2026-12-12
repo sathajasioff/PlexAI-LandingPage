@@ -3,6 +3,7 @@ import CONTENT from './content.json';
 import DealChecker from './DealChecker.jsx';
 import ScoreExplainer from './ScoreExplainer.jsx';
 import Pricing from './Pricing.jsx';
+import LegalPage, { legalTitle } from './Legal.jsx';
 import { HeroV2, SmartSearchV2, DashboardV2, FeatureRowsV2, SourcesV2, FeaturesV2, HowV2, ReviewsV2, FaqV2, ContactV2, FinalV2 } from './V2.jsx';
 import { useSmoothScroll, useReveal, SplitText, CountUp, prefersReducedMotion } from './anim.jsx';
 
@@ -360,7 +361,9 @@ function initialTheme() {
 const PATH = typeof window !== 'undefined' ? window.location.pathname : '/';
 const IS_CALC = /^\/(calculator|calculateur)\/?$/.test(PATH);
 const IS_PRICING = /^\/(pricing|tarifs)\/?$/.test(PATH);
-const IS_SUB = IS_CALC || IS_PRICING;
+const LEGAL = /^\/(privacy-policy|politique-de-confidentialite|privacy)\/?$/.test(PATH) ? 'privacy'
+  : /^\/(terms-of-use|conditions-utilisation|terms)\/?$/.test(PATH) ? 'terms' : null;
+const IS_SUB = IS_CALC || IS_PRICING || !!LEGAL;
 /** On the calculator page, in-page anchors that only exist on the homepage point back to it. */
 const hrefFix = (h) => {
   if (!IS_SUB || !h.startsWith('#') || h === '#top') return h;
@@ -383,14 +386,18 @@ export default function App() {
   };
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = IS_CALC ? t.calc.page_title : IS_PRICING ? t.pricing.title : t.title;
+    document.title = LEGAL ? `${legalTitle(LEGAL, lang)} | PlexAi` : IS_CALC ? t.calc.page_title : IS_PRICING ? t.pricing.title : t.title;
   }, [lang]);
   useSmoothScroll();
   useReveal(lang);
   return (
     <div className="page">
       <Nav t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} />
-      {IS_PRICING ? (
+      {LEGAL ? (
+        <main className="lp-page">
+          <LegalPage kind={LEGAL} lang={lang} />
+        </main>
+      ) : IS_PRICING ? (
         <main className="pricing-page">
           <Pricing t={t} LeadForm={LeadForm} />
         </main>
