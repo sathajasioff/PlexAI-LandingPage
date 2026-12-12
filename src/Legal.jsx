@@ -17,7 +17,7 @@ const DOCS = {
   privacy: {
     en: {
       title: 'Privacy policy',
-      intro: 'PlexAi, a product of Ciftron, collects personal information when you visit plexai.ca, fill in one of our forms or use the PlexAi app. This policy explains what we collect, why, who we share it with, how long we keep it and the rights you have under Quebec’s Act respecting the protection of personal information in the private sector (Law 25) and Canada’s PIPEDA.',
+      intro: 'PlexAi collects personal information when you visit plexai.ca, fill in one of our forms or use the PlexAi app. This policy explains what we collect, why, who we share it with, how long we keep it and the rights you have under Quebec’s Act respecting the protection of personal information in the private sector (Law 25) and Canada’s PIPEDA.',
       sections: [
         ['Person in charge of personal information', [
           'Our person in charge of the protection of personal information oversees how we handle your information and answers your requests.',
@@ -62,7 +62,7 @@ const DOCS = {
             'artificial-intelligence services that help generate verdicts and analyses.',
           ],
           'Some of these providers are located outside Quebec, including in the United States. Your information may therefore be transferred and stored outside Quebec. Before any such transfer, we assess whether the information will receive adequate protection.',
-          'We may also disclose information if the law requires it, or to a buyer if PlexAi or Ciftron is sold, subject to this policy.',
+          'We may also disclose information if the law requires it, or to a buyer if PlexAi’s business is sold, subject to this policy.',
         ]],
         ['4. How long we keep it', [
           'We keep your information only as long as needed for the purposes above: for the life of your account, then for the period required to meet our legal obligations (for example, tax records). Demo and contact requests that do not lead to an account are deleted or anonymized within 24 months. When information is no longer needed, we delete it or anonymize it.',
@@ -94,7 +94,7 @@ const DOCS = {
     },
     fr: {
       title: 'Politique de confidentialité',
-      intro: 'PlexAi, un produit de Ciftron, recueille des renseignements personnels lorsque vous visitez plexai.ca, remplissez un de nos formulaires ou utilisez l’application PlexAi. Cette politique explique ce que nous recueillons, pourquoi, à qui nous le communiquons, combien de temps nous le conservons et les droits que vous accordent la Loi sur la protection des renseignements personnels dans le secteur privé du Québec (Loi 25) et la LPRPDE canadienne.',
+      intro: 'PlexAi recueille des renseignements personnels lorsque vous visitez plexai.ca, remplissez un de nos formulaires ou utilisez l’application PlexAi. Cette politique explique ce que nous recueillons, pourquoi, à qui nous le communiquons, combien de temps nous le conservons et les droits que vous accordent la Loi sur la protection des renseignements personnels dans le secteur privé du Québec (Loi 25) et la LPRPDE canadienne.',
       sections: [
         ['Responsable de la protection des renseignements personnels', [
           'Notre responsable de la protection des renseignements personnels veille au traitement de vos renseignements et répond à vos demandes.',
@@ -139,7 +139,7 @@ const DOCS = {
             'services d’intelligence artificielle qui aident à produire les verdicts et les analyses.',
           ],
           'Certains de ces fournisseurs se trouvent à l’extérieur du Québec, notamment aux États-Unis. Vos renseignements peuvent donc être communiqués et conservés hors du Québec. Avant un tel transfert, nous évaluons si les renseignements bénéficieront d’une protection adéquate.',
-          'Nous pouvons aussi communiquer des renseignements si la loi l’exige, ou à un acquéreur si PlexAi ou Ciftron est vendue, sous réserve de cette politique.',
+          'Nous pouvons aussi communiquer des renseignements si la loi l’exige, ou à un acquéreur si l’entreprise PlexAi est vendue, sous réserve de cette politique.',
         ]],
         ['4. Durée de conservation', [
           'Nous conservons vos renseignements seulement le temps nécessaire aux fins ci-dessus : pendant la durée de votre compte, puis le temps exigé par nos obligations légales (par exemple, les registres fiscaux). Les demandes de démo et de contact qui ne mènent pas à un compte sont détruites ou anonymisées dans un délai de 24 mois. Lorsqu’un renseignement n’est plus nécessaire, nous le détruisons ou l’anonymisons.',
@@ -173,7 +173,7 @@ const DOCS = {
   terms: {
     en: {
       title: 'Terms of use',
-      intro: 'These terms govern your use of plexai.ca and the PlexAi application, operated by Ciftron. By creating an account or using PlexAi, you accept them. If you do not accept them, do not use the service.',
+      intro: 'These terms govern your use of plexai.ca and the PlexAi application. By creating an account or using PlexAi, you accept them. If you do not accept them, do not use the service.',
       sections: [
         ['1. Who PlexAi is for', [
           'PlexAi is an analysis tool for real estate investors, brokers and portfolio managers who buy or study plexes and small multifamily buildings in Quebec. You must be at least 18 years old and able to enter into a contract to use it.',
@@ -210,7 +210,7 @@ const DOCS = {
           ],
         ]],
         ['6. Intellectual property', [
-          'PlexAi, its software, design, scoring methods, texts and logos belong to Ciftron or its licensors. We grant you a personal, non-exclusive, non-transferable right to use the service during your plan. The data and assumptions you enter stay yours; you allow us to use them to provide the service to you.',
+          'PlexAi, its software, design, scoring methods, texts and logos belong to PlexAi or its licensors. We grant you a personal, non-exclusive, non-transferable right to use the service during your plan. The data and assumptions you enter stay yours; you allow us to use them to provide the service to you.',
         ]],
         ['7. Availability and changes', [
           'We work to keep PlexAi available and accurate, but we do not guarantee it will be uninterrupted or error-free. We may improve, change or remove features. If a change significantly reduces what you paid for, we will tell you in advance.',
@@ -219,7 +219,7 @@ const DOCS = {
           'You can stop using PlexAi at any time. We may suspend or close an account that breaks these terms, after notice when reasonable. When an account closes, your right to use the service ends and we handle your information as described in our privacy policy.',
         ]],
         ['9. Liability', [
-          'To the extent the law allows, PlexAi is provided “as is” and Ciftron is not liable for indirect losses or for investment decisions, lost profits or lost opportunities based on the service. Our total liability is limited to the amount you paid for PlexAi in the 12 months before the event.',
+          'To the extent the law allows, PlexAi is provided “as is” and PlexAi is not liable for indirect losses or for investment decisions, lost profits or lost opportunities based on the service. Our total liability is limited to the amount you paid for PlexAi in the 12 months before the event.',
           'Nothing in these terms limits rights you have that cannot be excluded by law, including under Quebec’s Consumer Protection Act if it applies to you.',
         ]],
         ['10. Changes to these terms', [
@@ -236,7 +236,7 @@ const DOCS = {
     },
     fr: {
       title: 'Conditions d’utilisation',
-      intro: 'Les présentes conditions encadrent votre utilisation de plexai.ca et de l’application PlexAi, exploitées par Ciftron. En créant un compte ou en utilisant PlexAi, vous les acceptez. Si vous ne les acceptez pas, n’utilisez pas le service.',
+      intro: 'Les présentes conditions encadrent votre utilisation de plexai.ca et de l’application PlexAi. En créant un compte ou en utilisant PlexAi, vous les acceptez. Si vous ne les acceptez pas, n’utilisez pas le service.',
       sections: [
         ['1. À qui s’adresse PlexAi', [
           'PlexAi est un outil d’analyse pour les investisseurs immobiliers, les courtiers et les gestionnaires de portefeuille qui achètent ou étudient des plex et de petits immeubles multilogements au Québec. Vous devez avoir au moins 18 ans et être apte à contracter pour l’utiliser.',
@@ -273,7 +273,7 @@ const DOCS = {
           ],
         ]],
         ['6. Propriété intellectuelle', [
-          'PlexAi, son logiciel, son design, ses méthodes de notation, ses textes et ses logos appartiennent à Ciftron ou à ses concédants. Nous vous accordons un droit personnel, non exclusif et non transférable d’utiliser le service pendant votre forfait. Les données et hypothèses que vous saisissez vous appartiennent; vous nous permettez de les utiliser pour vous fournir le service.',
+          'PlexAi, son logiciel, son design, ses méthodes de notation, ses textes et ses logos appartiennent à PlexAi ou à ses concédants. Nous vous accordons un droit personnel, non exclusif et non transférable d’utiliser le service pendant votre forfait. Les données et hypothèses que vous saisissez vous appartiennent; vous nous permettez de les utiliser pour vous fournir le service.',
         ]],
         ['7. Disponibilité et modifications', [
           'Nous travaillons à garder PlexAi disponible et exact, mais nous ne garantissons pas qu’il sera ininterrompu ou exempt d’erreurs. Nous pouvons améliorer, modifier ou retirer des fonctionnalités. Si un changement réduit de façon importante ce que vous avez payé, nous vous en aviserons à l’avance.',
@@ -282,7 +282,7 @@ const DOCS = {
           'Vous pouvez cesser d’utiliser PlexAi en tout temps. Nous pouvons suspendre ou fermer un compte qui enfreint ces conditions, après avis lorsque c’est raisonnable. À la fermeture d’un compte, votre droit d’utiliser le service prend fin et nous traitons vos renseignements comme le décrit notre politique de confidentialité.',
         ]],
         ['9. Responsabilité', [
-          'Dans la mesure permise par la loi, PlexAi est fourni « tel quel » et Ciftron n’est pas responsable des pertes indirectes ni des décisions d’investissement, profits perdus ou occasions manquées fondés sur le service. Notre responsabilité totale est limitée au montant que vous avez payé pour PlexAi dans les 12 mois précédant l’événement.',
+          'Dans la mesure permise par la loi, PlexAi est fourni « tel quel » et PlexAi n’est pas responsable des pertes indirectes ni des décisions d’investissement, profits perdus ou occasions manquées fondés sur le service. Notre responsabilité totale est limitée au montant que vous avez payé pour PlexAi dans les 12 mois précédant l’événement.',
           'Rien dans ces conditions ne limite les droits que la loi vous accorde et qui ne peuvent être exclus, notamment en vertu de la Loi sur la protection du consommateur du Québec si elle s’applique à vous.',
         ]],
         ['10. Modifications des conditions', [
