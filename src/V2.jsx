@@ -3,7 +3,10 @@ import MAP from './quebec-map.json';
 import { SplitText, prefersReducedMotion } from './anim.jsx';
 
 const img = (lang, name) => `/images/${lang}/${name}.png`;
-const GHL_FORM_ID = 'sMFqc4kJ7J3sgqO4H1MO';
+const GHL_FORMS = {
+  en: { id: 'sMFqc4kJ7J3sgqO4H1MO', name: 'PlexAI Lead Form' },
+  fr: { id: 'gzmB3Yi1NhTjNchdMcnI', name: 'PlexAI Lead Form - French' },
+};
 const GHL_SCRIPT = 'https://links.leadgenprime.com/js/form_embed.js';
 
 const Arrow = () => (
@@ -290,10 +293,11 @@ export function ContactV2({ t }) {
           <div className="v-form reveal" data-lenis-prevent>
             <div className="v-form-k"><span className="v-dot" />{t.lang === 'en' ? 'Takes 30 seconds' : 'Prend 30 secondes'}</div>
             <iframe
-              src={`https://links.leadgenprime.com/widget/form/${GHL_FORM_ID}`}
+              key={(GHL_FORMS[t.lang] || GHL_FORMS.en).id}
+              src={`https://links.leadgenprime.com/widget/form/${(GHL_FORMS[t.lang] || GHL_FORMS.en).id}`}
               style={{ width: '100%', height: '100%', border: 'none', borderRadius: '8px', background: 'transparent' }}
               allowtransparency="true"
-              id={`inline-${GHL_FORM_ID}`}
+              id={`inline-${(GHL_FORMS[t.lang] || GHL_FORMS.en).id}`}
               data-layout="{'id':'INLINE'}"
               data-trigger-type="alwaysShow"
               data-trigger-value=""
@@ -301,13 +305,13 @@ export function ContactV2({ t }) {
               data-activation-value=""
               data-deactivation-type="neverDeactivate"
               data-deactivation-value=""
-              data-form-name="PlexAI Lead Form"
+              data-form-name={(GHL_FORMS[t.lang] || GHL_FORMS.en).name}
               data-height="undefined"
-              data-layout-iframe-id={`inline-${GHL_FORM_ID}`}
-              data-form-id={GHL_FORM_ID}
+              data-layout-iframe-id={`inline-${(GHL_FORMS[t.lang] || GHL_FORMS.en).id}`}
+              data-form-id={(GHL_FORMS[t.lang] || GHL_FORMS.en).id}
               data-cookie-consent="true"
               data-cookie-consent-provider="auto"
-              title="PlexAI Lead Form"
+              title={(GHL_FORMS[t.lang] || GHL_FORMS.en).name}
             />
           </div>
         </div>
